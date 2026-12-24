@@ -2,7 +2,7 @@
 
 **Version:** 1.0  
 **Decision date:** 2026-12-24  
-**Status:** Founder-approved product decisions. Increment A implementation started on feature/v0.3-discovery-access. Local checks recorded below; authenticated preview and production promotion pending.  
+**Status:** Founder-approved product decisions. Increment A accepted on preview (founder-reported); Increment B landing structure implemented on feature/v0.3-discovery-access. Authentic screenshot and review pending; production promotion remains pending.  
 **Release:** v0.3 Discovery & Access (personal alpha)  
 **Scope:** Public introduction, workspace access, branded Home Screen installation, and the necessary routing/authentication/metadata changes.
 
@@ -159,3 +159,30 @@ A failed authentication, data isolation, data loss or core workspace regression 
 - / is a minimal interim public entry with approved hero and CTA; full landing, shared theme control and screenshot are Increment B. /app reuses the v0.2 workspace and sign-in card; route metadata separates public/private indexing, non-production builds default to noindex, hosted Vercel builds fail closed when Supabase configuration is absent. No schema or auth provider changes.
 - Existing implicit SDK flow retained. The root legacy callback bridge forwards only known complete implicit fragment fields to fixed same-origin /app; incomplete, query-token, unsupported-code, or error callback becomes generic failure, not a token-bearing request. /app lets SDK consume the callback before cleaning the address and reports generic sign-in errors; no raw provider errors. Referrer-Policy no-referrer. User must verify real OAuth return and session continuity in Preview before proceeding. Production allowlist changes not performed.
 - Local test suite 20/20; typecheck, build pass; lint 0 errors with existing PostCSS anonymous-export warning. These checks do not establish authenticated preview success. The custom-domain migration pass was reported against v0.2 before v0.3 routing changes.
+
+
+## 12. Increment A — founder preview acceptance (2026-12-24)
+
+Environment: Vercel Preview, deployment for commit `b58c3a13c5a871c380686288287aff1e95f939a0`; dedicated testing account, laptop and mobile. Founder-reported functional results (not an independent security audit):
+
+| Check | Result |
+| --- | --- |
+| Public landing opens | PASS |
+| Open workspace navigates to /app | PASS |
+| Existing sign-in card appears | PASS |
+| Google sign-in succeeds with testing account | PASS |
+| Auth returns to /app on same preview origin | PASS |
+| Existing test projects and tasks appear | PASS |
+| Refresh preserves session | PASS |
+| Sign out returns to sign-in card | PASS |
+| Mobile authentication and workspace access | PASS |
+
+Increment A accepted (9/9). No database, OAuth-provider or production settings changes were needed for these reported preview checks. A new exact preview deployment must still be checked when testing further increments; the existing scoped preview redirect pattern was sufficient for this result. Two-account isolation, OAuth failure/cancellation and standalone Home Screen remain separate release checks.
+
+## 13. Increment B — landing structure (2026-12-24)
+
+- Replaces the interim card with a concise public page: branded header, approved hero and CTA, workflow stages, capacity/project/cross-device explanation, and independent open-source footer. Existing workspace and OAuth route preserved.
+- System appearance default, explicit light/dark/system public preference stored only in same-origin browser storage, applied before paint and shared with unauthenticated workspace entry. Existing authenticated account appearance remains authoritative; no account metadata used on the public page. Real-device hydration and theme transitions still require testing.
+- Production-only canonical root sitemap, route-level index controls preserved. Preview intentionally noindex; robots permits crawl to see those directives. No fabricated image metadata.
+- Actual workspace screenshot is **pending founder capture and privacy review**; the product-visual component renders nothing until supplied. No image placeholder, mockup, personal data or invented screenshot. Once received, inspect visual content and metadata, optimize, add descriptive alt text and dimensions, then verify on desktop/mobile.
+- Local checks: 23/23 tests, typecheck and build pass; lint 0 errors, one pre-existing PostCSS anonymous-export warning. Full responsive, keyboard, contrast, zoom, cross-route theme and snapshot acceptance on preview remain pending. No new dependencies, database schema changes or production merge.

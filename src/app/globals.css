@@ -112,3 +112,13 @@ html.dark{--guide-divider:color-mix(in srgb,var(--muted) 24%,transparent)}
  .guide-stages>div:nth-child(even)::before{left:-10px}
  .guide-stages>div:nth-child(n+3)::after{content:"";position:absolute;top:-9px;left:0;width:80%;height:1px;background:var(--guide-divider)}
 }
+
+/* v0.3 public page controls and authentic product visual. Scoped to landing. */
+.landing-sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.landing-theme{display:inline-flex;align-items:center;min-width:0}
+.landing-theme select{font:inherit;font-weight:600;font-size:14px;min-height:44px;padding:8px 11px;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:9px;max-width:100%}
+.landing-theme select:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.landing-product{margin:0 0 clamp(36px,6vw,72px);border:1px solid var(--border);border-radius:17px;overflow:hidden;background:var(--surface);box-shadow:var(--shadow)}
+.landing-shot img{display:block;width:100%;height:auto}
+.landing-shot-dark{display:none}html.dark .landing-shot-dark{display:block}html.dark .landing-shot-light{display:none}
+@media(max-width:560px){.landing-product{border-radius:10px}}

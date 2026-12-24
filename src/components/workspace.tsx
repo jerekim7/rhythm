@@ -7,6 +7,7 @@ import {loadDemo,saveDemo} from "@/lib/local";
 import {loadCloud,writeTask,deleteTask,writeProject,deleteProject,writePreferences} from "@/lib/cloud";
 import {configured,supabase} from "@/lib/supabase";
 import {isAuthReturn, workspaceReturnUrl} from "@/lib/access";
+import {applyAppearance,readPublicAppearance} from "@/lib/appearance";
 import {STAGES,type Appearance,type Priority,type Project,type Stage,type Task,type Workspace} from "@/lib/types";
 
 import { boardTasks, capacityText, capacitySummary, COMPLETION_OPTIONS, DEFAULT_DISPLAY, displayName, initialStage, matchesCompletion, parseDisplay, type CompletionPeriod, type HistoryPeriod, type DisplayPreferences, type BoardLayout } from "@/lib/experience";
@@ -123,9 +124,9 @@ export default function WorkspacePage({allowDemo}:{allowDemo:boolean}){
   useEffect(()=>{if(loaded&&!cloud)saveDemo(workspace)},[workspace,cloud,loaded]);
   useEffect(()=>{
     const mq=window.matchMedia("(prefers-color-scheme: dark)");
-    const apply=()=>document.documentElement.classList.toggle("dark",workspace.appearance==="dark"||(workspace.appearance==="system"&&mq.matches));
+    const apply=()=>applyAppearance(loaded&&userId?workspace.appearance:readPublicAppearance(),mq);
     apply();mq.addEventListener("change",apply);return()=>mq.removeEventListener("change",apply);
-  },[workspace.appearance]);
+  },[workspace.appearance,loaded,userId]);
   useEffect(()=>{if(!cloud||!userId)return;const refreshOnFocus=()=>{if(document.visibilityState==="visible"&&!busy)void refresh()};document.addEventListener("visibilitychange",refreshOnFocus);return()=>document.removeEventListener("visibilitychange",refreshOnFocus)},[cloud,userId,busy,refresh]);
   useEffect(()=>{
     if(!menuOpen)return;
