@@ -1,12 +1,12 @@
 # Rhythm — Design system and UX specification
 
-**Version:** 1.1 · 2026-12-24 · Original visual baseline with approved v0.2 experience amendment. The v0.1 starter is implemented; v0.2 remains pending. Brand name, logo and domain availability have not been cleared.
+**Version:** 1.2 · 2026-12-24 · Visual baseline with approved v0.2 experience and brand identity. v0.2 is deployed as a personal alpha; public launch gates remain open. The owner has selected and purchased the custom domain; activation and legal/name clearance remain pending.
 
 **Experience amendment:** [EXPERIENCE-V0.2.md](EXPERIENCE-V0.2.md) is authoritative for new interaction, navigation, responsive layout, onboarding, completion visibility, personalization and copy decisions. Preserve this document's palette, typography and accessibility principles.
 
 ## 1. Identity
 
-**Rhythm. Find your flow.** A calm personal workspace, with an independent navy/gold visual identity. Rhythm is for deliberate progress, not gamified busyness. Use a lowercase wordmark with a simple continuous-line/flow mark as a working logo concept; finalize after sketching and checking uniqueness. No STC logo, organizational attribution or private assets in the public product.
+**Rhythm. Work in rhythm.** A personal workspace for finding a sustainable rhythm across your commitments. Use the accepted lowercase wordmark and curved arrow mark, with the muted-gold period close to the wordmark. See [BRAND.md](BRAND.md) for the brand philosophy, positioning, personality, domain and stewardship decisions. No STC logo, organizational attribution or private assets in the public product.
 
 **Design principles:** intentional minimalism, calm productivity, progressive disclosure, meaningful interaction, accessible by design. Do not add a metric, animation or widget unless it helps a user decide, act or understand feedback.
 

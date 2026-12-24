@@ -1,6 +1,6 @@
 # rhythm.
 
-**Find your flow.** A calm personal Kanban workspace that makes your commitments visible and helps you finish what you start.
+**Work in rhythm.** A personal workspace for finding a sustainable rhythm across your commitments. Rhythm uses Kanban to make work visible and help you finish what you start. See the [brand identity and philosophy](docs/BRAND.md).
 
 > **Engineering status: personal alpha (v0.2 Experience Update).** This repository is not yet a production-ready public service. Includes a browser-storage demo and authenticated cloud workspace when Supabase is configured. See [current limitations](#current-limitations).
 
