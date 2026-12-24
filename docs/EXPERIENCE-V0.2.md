@@ -1,0 +1,101 @@
+# Rhythm v0.2 — Experience specification
+
+**Decision date:** 2026-12-24  
+**Status:** Approved experience direction; implementation and verification pending.  
+**Release:** v0.2 Experience Update.  
+**Baseline:** v0.1 personal alpha; founder reports 19/19 initial integration checks passed, including mobile. This is a user-reported baseline, not a new independent security or accessibility audit.
+
+## 1. Product intent
+
+Rhythm is an independent, private personal Kanban workspace for people managing several commitments with finite capacity: students, entrepreneurs, independent professionals, creatives and people wearing multiple hats. Build for the founder first, with an understandable experience for a first-time Kanban user. Desktop is the primary planning environment; phone is a first-class capture and review environment.
+
+Keep the navy/gold identity, light/dark/system themes, four workflow stages, master/project shared records, high/medium/low priority and configurable global WIP (default/recommended 3, range 1–10, explicit override). No new visual identity, fifth stage, productivity score, competition, or decorative dashboard widgets.
+
+Voice: quietly confident, calm, human, practical and intentional. Clarity before cleverness; guide rather than lecture; no artificial urgency, guilt, vague marketing copy or redundant labels. Explain workflow terminology when useful. Keep brand storytelling on entry/marketing surfaces; the workspace helps users decide and act.
+
+## 2. Confirmed decisions
+
+| ID | Decision | Rationale |
+|---|---|---|
+| UX-D01 | Horizontal desktop board by default | Preserves the continuous Kanban flow and drag movement; offer a wrapped preference. |
+| UX-D02 | Mobile stage tabs | Avoids long vertical scrolling; one stage at a time with explicit move controls. |
+| UX-D03 | Done shows the last 7 days by default | Prevents accumulation without deleting records; history is always available. |
+| UX-D04 | Rename Unassigned to No project | Plain-language description, not a separate project or workflow stage. |
+| UX-D05 | Personal greeting and contextual status | Warmth with useful current information, not generic motivational copy. |
+| UX-D06 | Dismissible welcome guide and contextual tooltips | Learn by doing; guidance is available without forcing a tutorial. |
+
+The remaining implementation defaults below are proposed engineering choices subject to review in preview.
+
+## 3. Interaction and responsive requirements
+
+| ID | Requirement | Acceptance criteria |
+|---|---|---|
+| UX-01 | Desktop board | At >=1024 CSS px, horizontal mode shows Backlog, Ready, In Progress, Done in one non-wrapping row, with usable card minimum width (~210–240px). Board-only horizontal scroll when needed, never page overflow. Wrapped preference uses up to four columns and wraps to two when space is constrained. Collapsible sidebar improves available width. Drag/drop and explicit move controls remain. |
+| UX-02 | Mobile/tablet board | Below 768px, show one stage with four visible stage tabs and filtered counts. First entry selects In Progress if it has matching tasks, otherwise Ready if it has tasks, otherwise Backlog. Keep deliberate tab selection when moving tasks; announce destination and updated counts. Tablet 768–1023px uses a compact/collapsed sidebar and scrollable horizontal board. No horizontal page overflow at 360/390px. |
+| UX-03 | Mobile capture | Primary New task action is labeled and accessible, with compact form/sheet. Title only is required. Inputs/selects/textareas use at least 16px on phones; do not disable pinch zoom. Verify iPhone Safari focus, keyboard occlusion, closing form and viewport return. Preserve drafts on save failure; avoid automatic focus that unexpectedly opens the keyboard. |
+| UX-04 | Personal header | Use first name from available authenticated display metadata, safely rendered, with Welcome back fallback; never expose email as the greeting. Heading reflects current view. On first visit use Welcome; subsequent visits Welcome back (time-based greeting is not required). Status reflects actual scope/active work, with no repeated promotional subtitle. Compact hierarchy on mobile; preserve existing palette. |
+| UX-05 | Guidance | Dismissible first-use guide for the four stages and WIP limit; available again from Help. No forced task creation or sample data. Contextual information buttons for stages, WIP, No project, Due today, priority, blocked work, completed history and sync. Touch, keyboard focus/click and mouse support; Escape closes popover and restores focus. |
+| UX-06 | No project | Rename all user-facing Unassigned labels to No project; preserve null project IDs and existing internal filter key. New projectless tasks and tasks from a deleted project appear here and on Master board. No project is not an actual project. |
+| UX-07 | Due today | Dedicated shortcut/view for unfinished tasks with due date equal to viewer's local calendar today, across projects. Mark active navigation and title Due today. Master board selection restores all-project, all-date, all-priority and empty-search default; project navigation clears dedicated shortcut and date filter (explicit filter controls remain combinable). Show Clear filters and distinguish filtered counts. Keep generic Today due-date filter behavior distinct: completed tasks may appear in a due-date range if otherwise visible. |
+| UX-08 | Completed visibility | Default Done shows completions in last seven local calendar days (today + six preceding days), based on completed_at, not due date. Alternatives Today, Last 30 days, All completed. Applies in master and project board. Older tasks remain in DB and export; no archive mutation/deletion. Global WIP and open counts unaffected. Completed history lists all completed tasks, with project/search/period filters and clear empty states, newest first. Reopening removes task from current completion history, clears completion timestamp and retains workflow events; default reopen destination Ready with explicit option to choose another stage (In Progress invokes WIP rule). No silent auto-reopen. |
+| UX-09 | Workspace summary | Open tasks and active work remain global and clearly labeled; active cards show available slots, at-limit or over-limit. Column counts are visible/filter-specific, global WIP indicator is always independent. Completed summary counts currently completed tasks in the current local calendar week (Monday–Sunday) and links to matching history. Use neutral copy and no redundant metric; avoid implying real-time sync. |
+| UX-10 | Action feedback | Indicate pending, acknowledged save/move, error and retry. Show task moved with destination; optional Undo only if safe to perform with normal permission/WIP rules and verified server state. Highlight drag target; no success before server acknowledgment. Keep errors visible and preserve draft on failure. Last synced reflects last successful cloud fetch/write reconciliation, not local UI changes. |
+| UX-11 | Icon system | Use consistent Lucide icons, sizes (generally 16–20px) and alignment. Distinguish edit, settings, move and download; main actions retain text on mobile. Hide nonfunctional drag handles on touch. Icon-only controls have accessible names and contextual labels. Mobile touch targets aim >=44x44 CSS px. Export moves to Preferences or account menu without loss of access. |
+| UX-12 | Accessibility | Target WCAG 2.2 AA, not a conformance claim. Keyboard-accessible tab/move controls, visible focus, dialog focus trap/restore and Escape, status announcements, contrast in both themes, color-independent semantics, reduced-motion preference, 200% zoom/reflow. |
+
+## 4. Copy inventory
+
+| Context | Proposed copy |
+|---|---|
+| Returning greeting | Welcome back, {first name}. (Fallback: Welcome back.) |
+| Master board status | 1 slot available / 2 active tasks / At your limit / 1 over your limit (derive accurate singular/plural, don't duplicate the summary unnecessarily). |
+| Backlog help | Tasks you've captured but haven't committed to starting. |
+| Ready help | Tasks you've decided are ready to work on. |
+| In Progress help | Work you've started but haven't finished. Blocked tasks count towards your limit. |
+| Done help | Tasks you've completed. Reopen a task if it needs more work. |
+| No project help | Tasks that don't belong to any project. |
+| Due today empty | No unfinished tasks due today. |
+| WIP prompt | You're at your limit: 3 of 3 active tasks. Finish or pause a task before starting another. |
+| WIP actions | Not now / Start anyway |
+| Save/move | Task saved. / Moved to Ready. (Use actual destination.) |
+| Failure | Couldn't save your changes. Try again. |
+| History | View completed tasks / Reopen task |
+| Sync | Last synced: [local time] / Couldn't sync. Retry. |
+| No matching tasks | No tasks match these filters. / Clear filters |
+
+Use explicit verbs and concise labels; final copy may be adjusted in usability review. Never make an unverified success claim or reveal technical secrets/errors to users.
+
+## 5. State and data design
+
+- Existing Supabase tasks, projects, preferences and task_events remain authoritative. No migration required for the first pass: completion visibility is derived from existing timestamp and view state; projectless tasks continue using null.
+- Store new presentation preferences (desktop layout, Done visibility, per-account onboarding dismissal) locally on each device under account-scoped keys initially. Default safely at first paint; demo uses its own keys. Keep existing cloud WIP and theme preferences intact. Cross-device preference synchronization is a possible later schema change, not an implicit promise.
+- Derive views, counts and navigation state from one shared task collection; avoid duplicating records or mutating workflow on filtering.
+- Compare completion and due dates using the viewer's local calendar. Test day boundaries, month/year rollover, and reopened tasks.
+- Do not introduce privileged Supabase keys or personal tasks into client bundles, fixtures, logs, screenshots or repository.
+
+## 6. Delivery plan
+
+1. **Increment A — Foundation/usability:** mobile input zoom, labels, control sizing, navigation/filter reset, accessibility focus and distinct icons. Regression-test v0.1.
+2. **Increment B — Workspace experience:** desktop horizontal/wrapped, sidebar collapse, mobile stage tabs, greeting/status, onboarding, contextual help.
+3. **Increment C — Completion and workflow polish:** completion-period preference and history, explicit reopen, Due today view, acknowledged feedback, drag targets and sync status.
+4. **Release validation:** rerun the initial integration checklist plus the matrix below; review preview with synthetic data; record defects and retest, then request merge approval.
+
+Development branch: feature/v0.2-experience. Main remains the working alpha; no merge, production deployment, public OAuth change or data migration until approved. Vercel may automatically build previews. Verify preview env scopes separately; current Production variables were confirmed, Preview was not. Prefer a separate test Supabase project (or dedicated isolated test environment) for authenticated preview writes; otherwise use only a dedicated test account with synthetic data and verify RLS before connecting. Do not use the founder's live task data for destructive or experimental tests. OAuth/redirect configuration must match the actual preview origin. Keep public launch gates from the PRD.
+
+## 7. Regression and release matrix
+
+| Test group | Evidence required |
+|---|---|
+| Desktop | 1024, 1280, 1440px; single row in horizontal, wrap preference, collapse, drag target/keyboard move; no overflow outside board. |
+| Mobile | iPhone Safari, 360/390px, stage tabs, add/edit with keyboard, no automatic input zoom, no clipped controls, tap focus/help, move and sign out. |
+| Onboarding | First visit, dismiss, reload, Help reopen, account isolation on shared device, no sample records created. |
+| Dates and history | Today/7/30/all boundaries, project/all views consistent, completed summary week boundary, reopen clears current completion while retaining events, filtering never deletes. |
+| Filters | Due today excludes completed/other due dates, reset Master board, switch project, No project after deletion, combinations and empty results. |
+| Capacity | Global WIP under all scopes, default 3 and overrides, blocked work counted, reopen into active obeys limit. |
+| Feedback | Simulated slow/failed network, no premature success, draft preserved, retry and sync timestamp, reduced motion. |
+| Security and continuity | Existing authentication and RLS tests, two-account isolation, cross-device task persistence, no production dataset used for preview test, no secrets committed. |
+| Quality | Lint/typecheck/test/build; accessibility checks and real-device review; no claim of complete coverage until results recorded. |
+
+## 8. Out of scope
+
+PWA installability, subtasks, keyboard shortcut catalog, data import, full workflow event history UI, real-time subscriptions, full analytics, Eisenhower view and custom domain purchase remain separate work. Public rollout still needs independent security, privacy, account-management and accessibility gates. No version 0.2 code has shipped with this specification.
