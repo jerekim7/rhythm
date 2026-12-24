@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {makeTask,changeTaskStage,activeCount,filterTasks} from '../src/lib/kanban.ts';
-import {matchesCompletion,boardTasks,initialStage,parseDisplay,displayName,capacityText} from '../src/lib/experience.ts';
+import {matchesCompletion,boardTasks,initialStage,parseDisplay,displayName,capacityText,capacitySummary} from '../src/lib/experience.ts';
 const now=new Date(2026,11,24,12);
 const at=(y,m,d)=>new Date(y,m,d,12).toISOString();
 const done=(date)=>({...makeTask('Synthetic completion',null),stage:'done',completedAt:date});
@@ -50,4 +50,12 @@ test('display preferences validate safely and greetings never expose email',()=>
  assert.equal(displayName({name:'synthetic@example.test'}),'');
  assert.equal(capacityText(2,3),'1 slot available');
  assert.equal(capacityText(4,3),'1 over your limit');
+});
+
+test('master board capacity summary reads naturally at zero, singular and plural, full and over capacity',()=>{
+  assert.equal(capacitySummary(0,3),'You have no tasks in progress and 3 available slots.');
+  assert.equal(capacitySummary(1,3),'You have 1 task in progress and 2 available slots.');
+  assert.equal(capacitySummary(2,3),'You have 2 tasks in progress and 1 available slot.');
+  assert.equal(capacitySummary(3,3),'You have 3 tasks in progress and are at your limit.');
+  assert.equal(capacitySummary(4,3),'You have 4 tasks in progress, 1 over your limit.');
 });

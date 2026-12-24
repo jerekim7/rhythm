@@ -38,6 +38,14 @@ export function capacityText(active: number, limit: number) {
   const available=limit-active;
   return available>0?`${available} ${available===1?"slot":"slots"} available`:available===0?"At your limit":`${-available} over your limit`;
 }
+/** Global capacity summary, deliberately independent of project and date filters. */
+export function capacitySummary(active: number, limit: number) {
+  const work = active === 0 ? "no tasks" : `${active} ${active === 1 ? "task" : "tasks"}`;
+  const available = limit - active;
+  if (available > 0) return `You have ${work} in progress and ${available} available ${available === 1 ? "slot" : "slots"}.`;
+  if (available === 0) return `You have ${work} in progress and are at your limit.`;
+  return `You have ${work} in progress, ${-available} over your limit.`;
+}
 export function parseDisplay(raw: string | null): DisplayPreferences {
   try {
     const v=JSON.parse(raw??"null");
