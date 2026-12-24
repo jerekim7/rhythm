@@ -8,7 +8,7 @@ export function requiresWipOverride(tasks: Task[], limit: number, taskId: string
 export function changeTaskStage(tasks: Task[], taskId: string, stage: Stage, override = false, limit = DEFAULT_WIP_LIMIT): Task[] {
   if (requiresWipOverride(tasks, limit, taskId, stage) && !override) throw new Error("WIP_LIMIT_REACHED");
   const at = new Date().toISOString();
-  return tasks.map(t => t.id !== taskId ? t : {
+  return tasks.map(t => t.id !== taskId || t.stage === stage ? t : {
     ...t, stage, updatedAt: at, blocked: stage === "in_progress" ? t.blocked : false,
     blockReason: stage === "in_progress" ? t.blockReason : "", completedAt: stage === "done" ? at : null,
   });

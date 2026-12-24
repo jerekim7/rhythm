@@ -1,8 +1,12 @@
 # Rhythm — Product Requirements Document
 
-**Version:** 1.0 · **Date:** 2026-12-21 · **Status:** Proposed implementation baseline following product discovery; engineering defaults remain reviewable.  
+**Version:** 1.1 · **Date:** 2026-12-24 · **Status:** v0.1 baseline with approved v0.2 experience amendment; implementation pending.  
 **Product:** Rhythm · **Working tagline:** Find your flow.  
 **Delivery target:** first usable release within a 24-hour effort budget (not a guarantee).
+
+## v0.2 experience amendment
+
+See [EXPERIENCE-V0.2.md](EXPERIENCE-V0.2.md) for confirmed UX-D01–D06 and testable UX-01–UX-12 requirements. These augment FR-04/05/08/10/11/12 and NFR-03/06. Completion visibility is a non-destructive view rule (last 7 local calendar days by default); a Completed history view exposes older completed records. Reopening retains existing workflow events and follows WIP validation. The dedicated Due today view shows unfinished tasks only; generic due-date filter rules remain as defined below. No project is the display label for null project IDs. The original data model, global WIP business rule, privacy boundaries and public release gates are unchanged. Presentation preferences start per-device/account; existing synced preferences remain synced.
 
 ## 1. Vision and problem
 

@@ -1,6 +1,8 @@
 # Rhythm — Design system and UX specification
 
-**Version:** 1.0 · Proposed visual baseline. Brand name, logo and domain availability have not been cleared. No finished design assets or implemented screens yet.
+**Version:** 1.1 · 2026-12-24 · Original visual baseline with approved v0.2 experience amendment. The v0.1 starter is implemented; v0.2 remains pending. Brand name, logo and domain availability have not been cleared.
+
+**Experience amendment:** [EXPERIENCE-V0.2.md](EXPERIENCE-V0.2.md) is authoritative for new interaction, navigation, responsive layout, onboarding, completion visibility, personalization and copy decisions. Preserve this document's palette, typography and accessibility principles.
 
 ## 1. Identity
 
@@ -67,7 +69,7 @@ Tablet 768–1023px: collapsed sidebar, scrollable board region. Mobile <768px: 
 | Component | Behavior |
 |---|---|
 | App shell | Master board, project navigation, settings, account menu, mobile navigation. |
-| Global capacity | Text `2 / 2 active`, state available/at limit/over; never filtered. Link to settings. |
+| Global capacity | Text `2 / 3 active`, state available/at limit/over; never filtered. Link to settings. |
 | Filter bar | Search, project, due-date, priority; clear all; distinguish global vs. visible counts. |
 | Column | Stage name, count, empty state, drop zone. Keep active blocked work visible. |
 | Task card | Title, project dot/name, priority, due date if present, blocked icon/text; click/tap opens details. |
@@ -75,7 +77,7 @@ Tablet 768–1023px: collapsed sidebar, scrollable board region. Mobile <768px: 
 | Task editor | Title, description, project, priority, date, stage, block/reason; save/cancel; confirm delete. |
 | Move interaction | Drag handle and menu/keyboard alternative; announce stage changes, preserve focus, warn before exceeding WIP. |
 | WIP warning | Show current count/limit and task name; primary Keep current focus, secondary Start anyway; explicit override, no shame language. |
-| Project management | Create/rename/color/description; confirm delete and explain tasks become unassigned. |
+| Project management | Create/rename/color/description; confirm delete and explain tasks become projectless (shown under No project). |
 | Settings | WIP stepper 1–10, rationale for 3 and recommended 1–3; System/Light/Dark; export/account deletion before public launch. |
 | Feedback | Loading skeleton, empty state, save status, inline validation, retry, conflict/refetch, auth error and offline notice. No success toast before acknowledgement. |
 
