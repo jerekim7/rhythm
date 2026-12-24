@@ -1,14 +1,15 @@
 # Rhythm — Roadmap and development backlog
 
-**Version:** 1.1 · 2026-12-24 · v0.1 starter deployed; founder reports 19/19 initial integration tests passed. Remaining quality/public gates still require independent evidence. Estimates are planning assumptions. v0.2 experience candidate has passed local checks and founder-reported acceptance (12/12); promotion to the existing personal alpha is authorized. Independent security, accessibility, full authenticated regression, and public gates remain open.
+**Version:** 1.2 · 2026-12-24 · v0.1 starter deployed; founder reports 19/19 initial integration tests passed. Remaining quality/public gates still require independent evidence. Estimates are planning assumptions. v0.2 experience candidate has passed local checks and founder-reported acceptance (12/12); v0.2 was promoted to the existing personal alpha. v0.3 Discovery & Access product decisions are approved; implementation and testing remain pending. Independent security, accessibility, full authenticated regression, and public gates remain open.
 
 ## 1. Release strategy
 
 - **v0.1 personal alpha:** Google login, private cloud workspace, master/project board, task CRUD, global WIP warnings, filters, mobile capture, theme and history recording. Use restricted OAuth/test registration during development. Security/isolation is non-negotiable even for alpha.
 - **v0.1 public:** same product, open Google registration only after account deletion/export, privacy notice, OAuth consent publishing, security checks, provider limits and deployment checks pass. Public source may be released independently after secrets/private references and license review.
 - **v0.2 Experience Update:** [approved experience specification](EXPERIENCE-V0.2.md); mobile usability, desktop/mobile board layouts, personal greeting and guidance, completion visibility/history, navigation and feedback. Founder-approved for promotion to the existing personal alpha; public registration remains restricted.
-- **Later usability:** PWA installability, Focus/Upcoming expansion, subtasks, full event history UI, shortcuts and import.
-- **v0.3 insight:** flow analytics and optional Eisenhower view, informed by real use. Custom columns, calendar, recurrence and offline editing require separate discovery. No promised release dates.
+- **v0.3 Discovery & Access:** [approved experience specification](EXPERIENCE-V0.3.md); public landing page, separate /app workspace entry, real synthetic-data workspace screenshot, branded Home Screen installation and Settings guidance, SEO metadata, and authentication routing regression. Existing workspace and restricted alpha access preserved; no new schema or offline writes.
+- **Later usability:** Focus/Upcoming expansion, subtasks, full event history UI, shortcuts and import.
+- **Later insight release (version to be assigned):** flow analytics and optional Eisenhower view, informed by real use. Custom columns, calendar, recurrence and offline editing require separate discovery. No promised release dates.
 
 ## v0.2 delivery increments
 
@@ -20,6 +21,17 @@
 | Release | Preview review, original regression suite and new acceptance matrix | Record results, secure test environment verified, owner approves merge; no new public registration |
 
 Branch: `feature/v0.2-experience`. Preview configuration and isolated synthetic test data are required before authenticated test writes; do not change live data. Existing public release gates remain. The following first-sprint estimate and backlog are historical baseline, not a claim that all items have been completed.
+
+## v0.3 delivery increments
+
+| Increment | Scope | Exit condition |
+|---|---|---|
+| A | Workspace route and OAuth continuity | /app sign-in and existing sessions work in preview; no privacy/access regression |
+| B | Public landing, screenshot, content, theme and SEO | Real synthetic-data screenshot; responsive and accessible preview; canonical metadata |
+| C | Brand icons, manifest and Settings-only installation guidance | Real-device installation and auth handoff tested on iOS/Android; limitations recorded |
+| D | Release validation | CI, v0.2 regression, domain/auth smoke test, founder acceptance and explicit merge approval |
+
+Proposed implementation branch: `feature/v0.3-discovery-access`, from updated main after brand/specification review. See the [v0.3 specification](EXPERIENCE-V0.3.md) for scope, OAuth migration and release criteria. No changes to public registration.
 
 ## 2. Timeboxed first sprint
 
@@ -60,7 +72,9 @@ Start with a simple GitHub issue board; WIP limit 2 for implementation. Pull the
 | R-17 | P0-Public | Privacy notice, OAuth consent, quotas/alerts, support contact, production security review | R-14–R-16 |
 | R-18 | P0-Public | Review license, remove internal audit/private links, secret scan, public README and contribution guide | R-01, R-15 |
 | R-19 | P0-Public | Open registration only after gates; verify new account isolation and monitor errors | R-16–R-18 |
-| R-20 | P1 | PWA installability; no offline writes | R-15 |
+| R-20 | v0.3 | Branded Home Screen installation and Settings guidance, no offline writes (PWA-01–04) | R-15, v0.3 specification |
+| R-24 | v0.3 | Landing page, synthetic screenshot, theme and SEO (LP-01–08) | R-15, v0.3 specification |
+| R-25 | v0.3 | /app route migration, OAuth regression and secure rollout (AUTH-01–03) | R-02, R-15, v0.3 specification |
 | R-21 | P1 | Focus/Upcoming, subtasks, task history UI, keyboard shortcuts, import | R-15 |
 | R-22 | P2 | Eisenhower view and explicit urgency/importance fields; no priority overwrite | R-15, discovery |
 | R-23 | P2 | Flow analytics from events; validate metrics with actual usage | R-15, discovery |
