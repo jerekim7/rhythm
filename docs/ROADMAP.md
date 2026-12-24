@@ -1,13 +1,25 @@
 # Rhythm — Roadmap and development backlog
 
-**Version:** 1.0 · Target: a personal usable MVP in a 24-hour effort budget, then public launch after safety/quality gates. Estimates are planning assumptions, not measured delivery times. All tasks are pending; no implementation has begun.
+**Version:** 1.1 · 2026-12-24 · v0.1 starter deployed; founder reports 19/19 initial integration tests passed. Remaining quality/public gates still require independent evidence. Estimates are planning assumptions. Approved v0.2 experience work is pending.
 
 ## 1. Release strategy
 
 - **v0.1 personal alpha:** Google login, private cloud workspace, master/project board, task CRUD, global WIP warnings, filters, mobile capture, theme and history recording. Use restricted OAuth/test registration during development. Security/isolation is non-negotiable even for alpha.
 - **v0.1 public:** same product, open Google registration only after account deletion/export, privacy notice, OAuth consent publishing, security checks, provider limits and deployment checks pass. Public source may be released independently after secrets/private references and license review.
-- **v0.2 usability:** PWA installability, Focus/Upcoming, subtasks, history UI, shortcuts and import.
+- **v0.2 Experience Update:** [approved experience specification](EXPERIENCE-V0.2.md); mobile usability, desktop/mobile board layouts, personal greeting and guidance, completion visibility/history, navigation and feedback. Maintain the existing working alpha until preview validation and merge approval.
+- **Later usability:** PWA installability, Focus/Upcoming expansion, subtasks, full event history UI, shortcuts and import.
 - **v0.3 insight:** flow analytics and optional Eisenhower view, informed by real use. Custom columns, calendar, recurrence and offline editing require separate discovery. No promised release dates.
+
+## v0.2 delivery increments
+
+| Increment | Scope | Exit condition |
+|---|---|---|
+| A | UX-03/07/11/12 foundation: input zoom, filter/navigation, accessible controls | Existing core workflow passes on desktop and iPhone; no page overflow or unexpected zoom |
+| B | UX-01/02/04/05/06/09 workspace: board layouts, personalization, help, labels, summaries | Horizontal/wrapped and mobile stage tabs work; onboarding dismiss/reopen, semantic counts and labels verified |
+| C | UX-07/08/10 workflow: actionable Due today, completion history, reopen, feedback | Date boundaries, WIP override, persistence, failures and sync verified |
+| Release | Preview review, original regression suite and new acceptance matrix | Record results, secure test environment verified, owner approves merge; no new public registration |
+
+Branch: `feature/v0.2-experience`. Preview configuration and isolated synthetic test data are required before authenticated test writes; do not change live data. Existing public release gates remain. The following first-sprint estimate and backlog are historical baseline, not a claim that all items have been completed.
 
 ## 2. Timeboxed first sprint
 
