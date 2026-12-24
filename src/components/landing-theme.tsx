@@ -1,6 +1,7 @@
 "use client";
 import {useEffect,useRef,useState} from "react";
-import {applyAppearance,normalizeAppearance,readPublicAppearance,savePublicAppearance} from "@/lib/appearance";
+import {applyAppearance,nextAppearance,readPublicAppearance,savePublicAppearance} from "@/lib/appearance";
+import { Monitor, Moon, Sun } from "lucide-react";
 import type {Appearance} from "@/lib/types";
 
 export function LandingTheme(){
@@ -15,12 +16,14 @@ export function LandingTheme(){
     media.addEventListener("change",apply);
     return()=>media.removeEventListener("change",apply);
   },[]);
-  function change(value:string){
-    const next=normalizeAppearance(value);
+  const next=nextAppearance(theme);
+  const Icon=theme==="system"?Monitor:theme==="light"?Sun:Moon;
+  function cycle(){
     current.current=next;
     savePublicAppearance(next);
     setTheme(next);
     applyAppearance(next,window.matchMedia("(prefers-color-scheme: dark)"));
   }
-  return <label className="landing-theme"><span className="landing-sr-only">Appearance</span><select aria-label="Appearance" value={theme} onChange={e=>change(e.target.value)}><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>;
+  const description=`Appearance: ${theme}. Switch to ${next}.`;
+  return <button type="button" className="landing-theme-toggle" aria-label={description} title={description} onClick={cycle}><Icon size={20} strokeWidth={1.8} aria-hidden="true"/></button>;
 }

@@ -6,6 +6,9 @@ export const PUBLIC_APPEARANCE_KEY="rhythm:public-appearance:v1";
 export function normalizeAppearance(value:unknown):Appearance{
   return value==="light"||value==="dark"?value:"system";
 }
+export function nextAppearance(value:Appearance):Appearance{
+  return value==="system"?"light":value==="light"?"dark":"system";
+}
 export function isDarkAppearance(value:Appearance,systemDark:boolean){
   return value==="dark"||(value==="system"&&systemDark);
 }
