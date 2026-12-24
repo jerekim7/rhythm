@@ -79,3 +79,7 @@ Deploy to Vercel with the same Project URL/publishable key environment variables
 - https://supabase.com/docs/guides/auth/social-sign-in/auth-google
 - https://supabase.com/docs/guides/auth/redirect-urls
 - https://supabase.com/docs/guides/getting-started/api-keys
+
+## v0.3 preview route migration (before testing)
+
+Rhythm v0.3 uses /app for workspace entry and OAuth return. The Google authorized redirect remains the existing Supabase /auth/v1/callback. In Supabase Authentication → URL Configuration, add the exact authenticated preview origin plus /app (or verify a tightly scoped existing preview pattern covers it). Keep prior root redirect URLs and the canonical Site URL unchanged. Before an approved production promotion, add https://workinrhythm.online/app and the existing Vercel fallback plus /app if retaining it. Verify the actual preview host and allowed URLs; never add a broad *.vercel.app pattern. Test sign-in, cancel, sign-out, refresh, and same-origin return with the synthetic test account only. See [EXPERIENCE-V0.3.md](EXPERIENCE-V0.3.md) for rollback and acceptance requirements.

@@ -1,7 +1,7 @@
 # Rhythm — Brand identity and philosophy
 
 **Version:** 1.0 · 24 December 2026  
-**Status:** Founder-approved name, philosophy, existing visual identity and domain selection. Domain activation, distinctiveness/legal clearance and wider public-launch gates remain pending.
+**Status:** Founder-approved name, philosophy, existing visual identity and domain selection. The founder reports successful custom-domain and authentication testing on laptop and phone, 24 December 2026. Distinctiveness/legal clearance and wider public-launch gates remain pending.
 
 This is the source of truth for brand decisions. [DESIGN.md](DESIGN.md) governs visual implementation and [EXPERIENCE-V0.2.md](EXPERIENCE-V0.2.md) governs the current workspace experience.
 
@@ -14,7 +14,7 @@ This is the source of truth for brand decisions. [DESIGN.md](DESIGN.md) governs 
 | Brand philosophy | Work in rhythm. |
 | Positioning | A personal workspace for finding a sustainable rhythm across your commitments. |
 | Category | Personal Kanban and workflow management web app |
-| Digital home | workinrhythm.online (purchased by owner; activation pending) |
+| Digital home | workinrhythm.online (active; owner-reported domain/auth tests passed 2026-12-24) |
 | Existing production address | rhythm-sandy.vercel.app |
 | Repository | jerekim7/rhythm; independent, open-source project |
 | Personality | Calm, intentional, human, empowering |

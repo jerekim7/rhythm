@@ -2,15 +2,15 @@
 
 **Version:** 1.0  
 **Decision date:** 2026-12-24  
-**Status:** Founder-approved product decisions; specification ready for engineering review. Not yet implemented, tested, or deployed.  
+**Status:** Founder-approved product decisions. Increment A implementation started on feature/v0.3-discovery-access. Local checks recorded below; authenticated preview and production promotion pending.  
 **Release:** v0.3 Discovery & Access (personal alpha)  
 **Scope:** Public introduction, workspace access, branded Home Screen installation, and the necessary routing/authentication/metadata changes.
 
 ## 1. Context and objective
 
-Rhythm is a personal workspace for finding a sustainable rhythm across one's commitments. The v0.2 workspace is already deployed; the founder reports the full experience retest passed after refinements. Independent security, accessibility and comprehensive regression release gates remain open. The owner purchased workinrhythm.online and reported completing the domain/auth configuration process; the custom-domain end-to-end smoke test remains to be recorded. Do not infer public registration approval from domain ownership.
+Rhythm is a personal workspace for finding a sustainable rhythm across one's commitments. The v0.2 workspace is already deployed; the founder reports the full experience retest passed after refinements. Independent security, accessibility and comprehensive regression release gates remain open. The owner purchased workinrhythm.online and reported completing the domain/auth configuration process; the founder subsequently confirmed the custom-domain and authentication tests passed on laptop and phone (2026-12-24; owner-reported, not an independent audit). Do not infer public registration approval from domain ownership.
 
-Build on the approved brand identity ([BRAND.md](https://github.com/jerekim7/rhythm/blob/docs/brand-identity/docs/BRAND.md), currently in [PR #2](https://github.com/jerekim7/rhythm/pull/2); link to the main-branch document once merged), [DESIGN.md](DESIGN.md), [EXPERIENCE-V0.2.md](EXPERIENCE-V0.2.md), and the [PRD](PRD.md). This specification supplements the baseline and is authoritative for v0.3 discovery and access; it does not replace the v0.2 workflow requirements. Resolve PR #2 before implementation to avoid competing brand sources.
+Build on the approved brand identity ([BRAND.md](BRAND.md), merged via [PR #2](https://github.com/jerekim7/rhythm/pull/2)), [DESIGN.md](DESIGN.md), [EXPERIENCE-V0.2.md](EXPERIENCE-V0.2.md), and the [PRD](PRD.md). This specification supplements the baseline and is authoritative for v0.3 discovery and access; it does not replace the v0.2 workflow requirements. PR #2 and the v0.3 specification PR #3 were merged before implementation.
 
 **Goal:** Help a first-time visitor understand what Rhythm is, whether it is relevant, why it exists, how the board works, and how to access it. Help a returning user reach their workspace through a browser or phone Home Screen with minimal friction.
 
@@ -153,3 +153,9 @@ A failed authentication, data isolation, data loss or core workspace regression 
 - Supabase Google OAuth: https://supabase.com/docs/guides/auth/social-sign-in/auth-google
 - Google Search noindex: https://developers.google.com/search/docs/crawling-indexing/block-indexing
 - Google Search redirects: https://developers.google.com/search/docs/crawling-indexing/301-redirects
+
+## 11. Increment A engineering record (2026-12-24)
+
+- / is a minimal interim public entry with approved hero and CTA; full landing, shared theme control and screenshot are Increment B. /app reuses the v0.2 workspace and sign-in card; route metadata separates public/private indexing, non-production builds default to noindex, hosted Vercel builds fail closed when Supabase configuration is absent. No schema or auth provider changes.
+- Existing implicit SDK flow retained. The root legacy callback bridge forwards only known complete implicit fragment fields to fixed same-origin /app; incomplete, query-token, unsupported-code, or error callback becomes generic failure, not a token-bearing request. /app lets SDK consume the callback before cleaning the address and reports generic sign-in errors; no raw provider errors. Referrer-Policy no-referrer. User must verify real OAuth return and session continuity in Preview before proceeding. Production allowlist changes not performed.
+- Local test suite 20/20; typecheck, build pass; lint 0 errors with existing PostCSS anonymous-export warning. These checks do not establish authenticated preview success. The custom-domain migration pass was reported against v0.2 before v0.3 routing changes.
