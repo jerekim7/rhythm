@@ -1,0 +1,155 @@
+# Rhythm v0.3 — Discovery & Access specification
+
+**Version:** 1.0  
+**Decision date:** 2026-12-24  
+**Status:** Founder-approved product decisions; specification ready for engineering review. Not yet implemented, tested, or deployed.  
+**Release:** v0.3 Discovery & Access (personal alpha)  
+**Scope:** Public introduction, workspace access, branded Home Screen installation, and the necessary routing/authentication/metadata changes.
+
+## 1. Context and objective
+
+Rhythm is a personal workspace for finding a sustainable rhythm across one's commitments. The v0.2 workspace is already deployed; the founder reports the full experience retest passed after refinements. Independent security, accessibility and comprehensive regression release gates remain open. The owner purchased workinrhythm.online and reported completing the domain/auth configuration process; the custom-domain end-to-end smoke test remains to be recorded. Do not infer public registration approval from domain ownership.
+
+Build on the approved brand identity ([BRAND.md](https://github.com/jerekim7/rhythm/blob/docs/brand-identity/docs/BRAND.md), currently in [PR #2](https://github.com/jerekim7/rhythm/pull/2); link to the main-branch document once merged), [DESIGN.md](DESIGN.md), [EXPERIENCE-V0.2.md](EXPERIENCE-V0.2.md), and the [PRD](PRD.md). This specification supplements the baseline and is authoritative for v0.3 discovery and access; it does not replace the v0.2 workflow requirements. Resolve PR #2 before implementation to avoid competing brand sources.
+
+**Goal:** Help a first-time visitor understand what Rhythm is, whether it is relevant, why it exists, how the board works, and how to access it. Help a returning user reach their workspace through a browser or phone Home Screen with minimal friction.
+
+**Design rule:** The landing page should be as intentional as the product it introduces. Every section, visual, control and word must support understanding, action or necessary disclosure.
+
+## 2. Confirmed decisions
+
+| ID | Decision | Rationale |
+| --- | --- | --- |
+| DA-D01 | Hero: “Work in rhythm.” | Reinforces the brand philosophy and domain choice. |
+| DA-D02 | Actual workspace screenshot with synthetic data | Shows the authentic product without exposing personal tasks. |
+| DA-D03 | Default to system theme; optional manual Light/Dark/System control | Same visual language and user agency as v0.2. |
+| DA-D04 | Primary CTA: “Open workspace” | Describes the destination; does not imply open registration. |
+| DA-D05 | Installation guidance in Settings only | Discoverable on demand; no intrusive prompt or first-use suggestion. |
+| DA-D06 | One public landing page; separate workspace entry at /app | Discovery and daily work have distinct purposes. Preserve the existing sign-in card. |
+| DA-D07 | Branded, app-like installation on supported iOS/Android browsers | Quick access; no separate native app or offline-write commitment. |
+
+DA-D01–D05 were explicitly confirmed by the founder. DA-D06–D07 carry forward the discussed direction. Remaining implementation details below are engineering defaults for preview review, not a blanket approval of new features.
+
+## 3. Routes, journeys and access policy
+
+| Route | Purpose | Expected behavior |
+| --- | --- | --- |
+| / | Public landing page | Opens directly, without requiring a session, automatically launching OAuth, or downloading private workspace data. A signed-in visitor may use the same CTA; no forced redirect just because a session exists. |
+| /app | Existing sign-in card or authenticated workspace | Unauthenticated cloud visitor sees the existing Google sign-in card; authenticated visitor sees their own board. Preserve theme, layout, onboarding and existing tasks; show an explicit loading state while checking session. |
+| /privacy | Future public privacy notice | Required before public registration; not an empty or fabricated page. |
+| /terms | Future terms, if needed | Subject to applicable requirements and founder review; not in this delivery unless separately approved. |
+
+First-time visitor: / → understands the product → Open workspace → existing sign-in card → Google/Supabase → /app → existing board. Returning browser user: / or bookmarked /app → workspace, without unnecessary login if valid session exists. Returning installed user: icon → /app in supported install mode → existing session or normal sign-in.
+
+Sign-out clears the authenticated workspace and stays at the sign-in card on /app. A missing or expired session must not flash another user's data. Preserve local demo mode for unconfigured developer instances, clearly labeled as demo, never as a fallback for misconfigured production/preview. Verify browser refresh and direct navigation. Existing bookmarks to / now reach the landing page by design; CTA restores workspace access.
+
+The public site may be discoverable while hosted alpha access remains restricted. No signup/“free” claim, registration toggle, new users/testers, account policy changes or public-release declaration. Public source and public marketing information do not imply public task access. Supabase RLS and existing authentication remain the access boundary.
+
+## 4. Landing page: structure and content
+
+Use one concise page, with anchored sections only when useful. The page must work without a JavaScript-dependent board or authentication fetch. Retain the navy/gold identity, existing arrow and lowercase wordmark with accepted period spacing, Manrope headings and Inter body. Reuse semantic design tokens, responsive spacing, focus states, motion and contrast rules. Maintain system theme by default; a small accessible manual theme control is permitted. No elaborate navigation, device photography, stock imagery, decorative dashboards or unnecessary animations.
+
+| Order | Section | Requirements and acceptance criteria |
+| --- | --- | --- |
+| 1 | Header | Brand links to /. One primary “Open workspace” link to /app; compact theme selector. No hamburger unless actual navigation requires it; no dead links. |
+| 2 | Hero | H1 “Work in rhythm.” Positioning line: “A personal workspace for finding a sustainable rhythm across your commitments.” Brief product category/context if not otherwise apparent (“A personal Kanban board for managing tasks across your projects.”). Primary CTA clearly visible without requiring a long scroll. |
+| 3 | Product visual | One authentic, current v0.2/v0.3 workspace screenshot with synthetic data, below hero, sufficient legibility at desktop; crop/scale appropriately for mobile without making essential content unreadable. Provide descriptive alt text, reserved image dimensions and optimized encoding. A separate true mobile screenshot or light/dark variant is optional if needed and can be captured without extra user data or dependencies. No fake device frame or interactive demo. |
+| 4 | Workflow / value | Concisely explain Capture (Backlog), Prepare (Ready), Focus (In Progress), Complete (Done). Show global capacity, all-project overview and phone-to-laptop access in ordinary language. A brief synthetic example may aid understanding, but avoid redundant marketing cards. |
+| 5 | Footer | Existing wordmark/independent open-source identity, link to jerekim7/rhythm, optionally repeat workspace CTA if it aids navigation. Include privacy/terms links only when genuine published documents exist. No false social links or dummy content. |
+
+Copy tone: calm, direct, practical, human. Use no fabricated testimonials, productivity guarantees, comparative claims, vanity metrics, corporate buzzwords, guilt, countdowns, fake pricing, or repetitive taglines. Keep descriptions concise. Draft support copy in the table is editable in preview; hero and CTA decisions are locked unless the founder requests a change.
+
+### Screenshot production and review
+
+Capture an actual rendered workspace in local demo mode or a dedicated test account with synthetic tasks such as “Review project plan,” “Draft notes,” “Update documentation.” Example visual state: two In Progress tasks, one available slot, a mix of all four stages, no fake success messages. Do not sign in as the founder, query production personal tasks, use real names/email/avatar, real project names, account identifiers, URLs containing tokens, or personal browser chrome. Use a generic test greeting if necessary; inspect the image at full size and its metadata before committing. If authentic capture cannot be obtained, pause and report the blocker rather than substituting a fabricated screenshot. Store only sanitized image(s) in public assets. Alt text describes what the screenshot conveys; copy conveys essential workflow meaning independently of the image. Record capture version and synthetic-data source.
+
+## 5. Functional requirements
+
+| ID | Requirement | Acceptance criteria |
+| --- | --- | --- |
+| LP-01 | Public landing | / renders unauthenticated with no personal data or OAuth auto-launch; all navigation and CTA links work, including browser back/forward. |
+| LP-02 | Brand and positioning | Approved hero, positioning, wordmark, typography, color roles and concise copy; no unapproved redesign or brand claims. |
+| LP-03 | Product screenshot | Real rendered app, synthetic and reviewed for privacy; responsive, optimized and accessible. |
+| LP-04 | Workspace CTA | “Open workspace” routes to /app without new tab or unnecessary interstitial; same wording wherever used. |
+| LP-05 | Preserve workspace | Existing v0.2 sign-in card and board features preserved except approved routing/install guidance; no layout/data regression. |
+| LP-06 | Theme | System follows OS, manual Light/Dark/System persists across same-origin landing/app transitions; do not override existing account-scoped preferences or expose account metadata on landing. No theme flash target; verify hydration. |
+| LP-07 | SEO | Canonical production root, accurate title/description, favicon, Open Graph image/metadata if appropriate; public indexable routes only in sitemap; private app and previews noindex. |
+| LP-08 | Responsive and accessible | 360/390/768/1024/1440px and 200% zoom; semantic header/main/footer, one H1, accessible CTA and theme, visible focus, keyboard use, reduced motion, no horizontal overflow, tested contrast in both themes. Target WCAG 2.2 AA, not a certification. |
+| PWA-01 | Brand icons | Existing arrow faithfully reproduced without redesign; SVG master, browser favicon, 180x180 PNG Apple icon; 192x192 and 512x512 regular PNG icons and separate maskable icon(s) with safe margins. Correct MIME types and no clipping/blurring at actual icon size. |
+| PWA-02 | Manifest | Valid linked manifest; name/short_name Rhythm, start_url /app, stable ID, scope covering / and /app, display standalone, navy theme color, ivory background color; icon declarations match actual file sizes/types/purposes. Serve through HTTPS in preview/production. |
+| PWA-03 | Install verification | Add to Home Screen in iPhone Safari and install/create shortcut in Android Chrome (actual menu labels may differ). Icon and label appear, launch opens workspace where manifest honored; check standalone, correct origin, session handling and relaunch. Platforms that only make a shortcut are supported as shortcuts; no universal install guarantee. |
+| PWA-04 | Installation help | Settings-only “Add Rhythm to your Home Screen” guidance, plain steps for iPhone and Android; accessible, dismissible, no automatic prompt, OS sniffing dependency, or notification request. If an install action is provided, expose only when browser supports it and do not claim install until observed. |
+| AUTH-01 | OAuth routing | Google authorization returns to initiating approved origin's /app route; session restored before workspace load; sign-out/expired/rejected/cancelled flow leads to safe sign-in with useful feedback. Preview does not fall back silently to production. |
+| AUTH-02 | Access boundary | Anonymous /app never fetches or reveals other users' tasks; existing RLS unchanged; two-account synthetic isolation regression. Preview/prod use configured Supabase URL and publishable key only. |
+| AUTH-03 | Safe cutover | Retain existing root redirect allowlist and Vercel fallback while transitioning; handle already-started root OAuth returns safely on same origin if supported by current SDK, without token logging, third-party transmission or insecure open redirect. Verify before retiring old URLs. |
+
+## 6. Architecture and deployment approach
+
+Use existing Next.js App Router, TypeScript/React, styles and Supabase client. No new database/schema, service-role keys, authentication provider, dependency or native project required. Prefer keeping the landing page server-rendered with lightweight client-side theme control; move/reuse the existing client workspace at /app rather than rewrite workflow logic. Keep route metadata separate. Use Next.js manifest/app-icon conventions, static public image assets or existing framework support, and no service worker in this first increment unless separately reviewed and demonstrated necessary. Home Screen shortcut support and installable standalone experiences depend on browser/OS; do not claim full cross-platform PWA support until tested. No workbox or authenticated caching. Existing sync remains online and reload/refocus based; no offline write support promised.
+
+SEO: use https://workinrhythm.online/ as canonical for the publicly indexable landing route, not preview host or www. /app and any auth transition routes should have noindex via metadata/header, not rely on robots.txt to conceal data. Exclude private/auth routes and preview URLs from sitemap. Avoid blanket production noindex or global robots disallow that prevents crawler seeing noindex on a publicly reachable page. Ensure preview noindex or existing deployment protection; separate public sitemap metadata from index suppression. Verify actual HTTPS status, 308 www redirect, direct root response, canonical, robots and sitemap. No guarantee of indexing; Google Search Console submission after production verification is a separate owner action. No analytics/tracking by default.
+
+### OAuth migration checklist (owner configuration before testing new route)
+
+- Current code requests redirectTo: window.location.origin. Update to a fixed /app path on the initiating origin; never accept arbitrary redirect targets from query/user input. Verify installed Supabase client flow and session handling; no unnecessary switch to PKCE/SSR or callback architecture.
+- Before authenticated preview testing, add exact allowed preview /app URL to Supabase (or verify tightly scoped existing Rhythm preview pattern covers it). Before production promotion, add https://workinrhythm.online/app and, if retaining the legacy fallback, https://rhythm-sandy.vercel.app/app. Verify actual trailing slash behavior and use exact needed forms. Keep old root and existing preview entries during migration; no broad *.vercel.app authorization.
+- Retain current Supabase Site URL until new route tested; it remains the canonical site root unless fallback handling requires a separately reviewed change. Confirm fallback cannot silently strand an OAuth flow at landing or send preview users to production. Handle SDK's expected legacy root callback on same origin during transition; only forward recognized callback state/parameters, do not echo or log secrets, avoid third-party resources on callback. Clear sensitive fragments/parameters after SDK handling.
+- Keep Google Web Client origins (custom domain and existing fallback) and the existing Supabase /auth/v1/callback URI. No new Google callback, client credential, secret copying or public publishing. Only extend an exact origin for a test if demonstrably required; do not replace Supabase callback with /app.
+- Verify valid and expired sessions, cancel/error, logout, browser back, refresh, same-origin fallback, installed app OAuth handoff/session return on real phones; browsers/installed apps may isolate storage, so sign-in again may be necessary. Do not use an embedded OAuth webview or bypass provider security.
+- Rollback: preserve old allowlist during release, keep v0.2 deployment available, revert to previous production deployment if app routing/auth blocks access; verify original root sign-in and existing tasks. No destructive data operations.
+
+## 7. Out of scope and release gates
+
+- Offline caching of private tasks, service worker caching, background sync, push notifications, standalone native apps, app store distribution.
+- Interactive marketing demo, extra marketing pages, animated product walkthrough, paid plans, testimonials, analytics, redesign of board, new productivity features, schema changes.
+- Branded Supabase auth endpoint/vanity domain, public OAuth publishing, inviting registrations, account deletion workflows not already implemented, legal/mark clearance. Public launch still requires previously documented security/privacy/accessibility, data export/import/deletion and provider reviews. Landing is public information only; restricted OAuth audience remains unchanged.
+- No changes to other repositories or infrastructure unrelated to Rhythm. No credentials, personal tasks or private user identifiers in public repo/assets/test logs.
+
+## 8. Preview delivery plan
+
+After specification and outstanding brand PR review, branch from updated main (proposed: feature/v0.3-discovery-access). WIP limit 2 for engineering tasks. Keep increments small and independently reviewable.
+
+| Increment | Scope | Exit condition |
+| --- | --- | --- |
+| A — Route and auth foundation | /app workspace reuse, root intro stub, auth destination and safe legacy return, route metadata | Local/demo tests pass; exact preview redirect configured; authenticated sign-in/out and refresh pass on preview. |
+| B — Landing and visual | LP-01–LP-08; shared theme, actual synthetic screenshot, content and responsive design | Desktop/mobile preview review, screenshot privacy check, CTA and theme pass. |
+| C — App identity and access | PWA-01–PWA-04; icon assets, manifest, settings help, no private cache | Manifest/icon checks and actual Home Screen tests; standalone OAuth verified or limitations documented and addressed before release. |
+| D — Release validation | Security regression, existing v0.2 workflow, SEO, domain and deployment | CI green; founder preview acceptance; owner explicitly approves merge; production smoke and rollback plan recorded. |
+
+Use dedicated test account/synthetic data with existing preview configuration only for non-destructive UI/auth checks under verified isolation; separate database/branch before any experimental schema/RLS/security-sensitive changes. No testing with founder's actual task data, no sharing test credentials in chat. No new production settings or merge until appropriate approval. Preview is not proof of production behavior.
+
+## 9. Acceptance and regression checklist
+
+Record environment, browser/device, date, pass/fail/not tested, evidence or defect. Founder-reported results must be labeled as such; distinguish automated checks, browser emulation and real-device tests.
+
+| Test | Expected result |
+| --- | --- |
+| A01 Anonymous landing | Root loads, clear hero and CTA, no authentication or task data leakage. |
+| A02 Screenshot | Real, sanitized, responsive, visually faithful to current board; no private account details or metadata. |
+| A03 Header/footer | Brand/CTA/theme/GitHub links usable; no dead privacy/terms links. |
+| A04 Desktop/mobile | No overflow at target widths; text remains readable, CTA easy to tap, zoom preserved. |
+| A05 Theme | Light/dark/system and manual persistence across routes; no inconsistency or account leakage. |
+| A06 Anonymous /app | Existing sign-in card; no board flash; Google cancellation/error handled. |
+| A07 Authenticated /app | Successful Google sign-in, correct same-origin /app return, reload/sign-out/relogin and legacy callback safety. |
+| A08 Preview and fallback | Preview stays on preview origin; existing root/legacy Vercel fallback verified; custom domain 308/HTTPS as intended. |
+| A09 Isolation | Two synthetic test accounts cannot view or mutate each other's tasks; unauthenticated app cannot access task data. |
+| A10 Existing workflow | Rerun v0.2 matrix: task CRUD, filters, four stages, drag/move, WIP overridable warnings, completion history/reopen, layout preferences, date filters, onboarding, mobile no focus zoom, sync. |
+| A11 Manifest/assets | Valid file, dimensions, purpose, identity/start path, icon contrast, no 404; no private data or service worker cache introduced. |
+| A12 iPhone Safari | Add to Home Screen; correct name and actual icon, open as web app where offered, launch/relaunch /app, sign-in/return and task capture. |
+| A13 Android Chrome | Install/add shortcut as offered; name/icon/mask, launch/relaunch, sign-in/return and capture. |
+| A14 Settings help | On-demand guidance only; no unsolicited install banner; screen-reader and keyboard support. |
+| A15 SEO | Canonical production root, appropriate metadata, sitemap public URLs only, noindex app and previews; HTTPS/www redirect direct and no loop. |
+| A16 Quality | Lint, typecheck, unit tests, build; explicit test of routing, manifest, metadata and isolation where feasible. Keyboard and screen-reader checks, reduced motion, contrast, network errors; record any independent audit gaps. |
+
+A failed authentication, data isolation, data loss or core workspace regression blocks merge. Unsupported browser install mode must not be misrepresented as a pass. If Android hardware unavailable, report Android real-device test pending and obtain a test before claiming platform support; owner may separately scope release with that limitation. Public launch remains blocked by baseline gates.
+
+## 10. References
+
+- Next.js app manifest and PWA guidance: https://nextjs.org/docs/app/guides/progressive-web-apps
+- Next.js app icons: https://nextjs.org/docs/app/api-reference/file-conventions/metadata/app-icons
+- Apple Home Screen web app guidance: https://support.apple.com/guide/iphone/iphea86e5236/ios
+- Android Chrome web apps: https://support.google.com/chrome/answer/9658361?co=GENIE.Platform%3DAndroid
+- Supabase allowed redirect URLs: https://supabase.com/docs/guides/auth/redirect-urls
+- Supabase Google OAuth: https://supabase.com/docs/guides/auth/social-sign-in/auth-google
+- Google Search noindex: https://developers.google.com/search/docs/crawling-indexing/block-indexing
+- Google Search redirects: https://developers.google.com/search/docs/crawling-indexing/301-redirects
