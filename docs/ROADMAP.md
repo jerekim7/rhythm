@@ -1,6 +1,6 @@
 # Rhythm — Roadmap and development backlog
 
-**Version:** 1.1 · 2026-12-24 · v0.1 starter deployed; founder reports 19/19 initial integration tests passed. Remaining quality/public gates still require independent evidence. Estimates are planning assumptions. Approved v0.2 experience work is pending.
+**Version:** 1.1 · 2026-12-24 · v0.1 starter deployed; founder reports 19/19 initial integration tests passed. Remaining quality/public gates still require independent evidence. Estimates are planning assumptions. v0.2 experience implementation candidate has passed local checks; authenticated Preview review and release gates are pending.
 
 ## 1. Release strategy
 
