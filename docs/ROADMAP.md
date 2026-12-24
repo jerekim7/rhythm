@@ -1,12 +1,12 @@
 # Rhythm — Roadmap and development backlog
 
-**Version:** 1.1 · 2026-12-24 · v0.1 starter deployed; founder reports 19/19 initial integration tests passed. Remaining quality/public gates still require independent evidence. Estimates are planning assumptions. v0.2 experience implementation candidate has passed local checks; authenticated Preview review and release gates are pending.
+**Version:** 1.1 · 2026-12-24 · v0.1 starter deployed; founder reports 19/19 initial integration tests passed. Remaining quality/public gates still require independent evidence. Estimates are planning assumptions. v0.2 experience candidate has passed local checks and founder-reported acceptance (12/12); promotion to the existing personal alpha is authorized. Independent security, accessibility, full authenticated regression, and public gates remain open.
 
 ## 1. Release strategy
 
 - **v0.1 personal alpha:** Google login, private cloud workspace, master/project board, task CRUD, global WIP warnings, filters, mobile capture, theme and history recording. Use restricted OAuth/test registration during development. Security/isolation is non-negotiable even for alpha.
 - **v0.1 public:** same product, open Google registration only after account deletion/export, privacy notice, OAuth consent publishing, security checks, provider limits and deployment checks pass. Public source may be released independently after secrets/private references and license review.
-- **v0.2 Experience Update:** [approved experience specification](EXPERIENCE-V0.2.md); mobile usability, desktop/mobile board layouts, personal greeting and guidance, completion visibility/history, navigation and feedback. Maintain the existing working alpha until preview validation and merge approval.
+- **v0.2 Experience Update:** [approved experience specification](EXPERIENCE-V0.2.md); mobile usability, desktop/mobile board layouts, personal greeting and guidance, completion visibility/history, navigation and feedback. Founder-approved for promotion to the existing personal alpha; public registration remains restricted.
 - **Later usability:** PWA installability, Focus/Upcoming expansion, subtasks, full event history UI, shortcuts and import.
 - **v0.3 insight:** flow analytics and optional Eisenhower view, informed by real use. Custom columns, calendar, recurrence and offline editing require separate discovery. No promised release dates.
 

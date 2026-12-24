@@ -2,15 +2,18 @@
 
 **Find your flow.** A calm personal Kanban workspace that makes your commitments visible and helps you finish what you start.
 
-> **Engineering status: foundation prototype (v0.1 alpha).** This repository is not yet a production-ready public service. The starter includes a functional browser-storage demo and an opt-in Supabase integration path. See [current limitations](#current-limitations).
+> **Engineering status: personal alpha (v0.2 Experience Update).** This repository is not yet a production-ready public service. Includes a browser-storage demo and authenticated cloud workspace when Supabase is configured. See [current limitations](#current-limitations).
 
-## Features available in this starter
+## Features
 
-- Desktop-first, responsive four-column Kanban board and project sidebar.
+- Desktop-first horizontal or wrapped Kanban board, mobile stage tabs and project sidebar.
 - Create/edit/delete tasks and projects; search, due-date, priority and project filters.
 - Drag between columns on desktop; accessible stage selector/buttons on mobile.
 - **Global WIP default 3**, configurable 1–10; warning and explicit override above the limit.
 - Theme follows device preference, with manual Light and Dark overrides.
+- Personal greeting, global capacity summary, dismissible welcome guide and contextual help.
+- Dedicated Due today and Completed history views; configurable completed-task visibility, with reopening.
+- Per-account, per-browser display preferences; cloud task and WIP/theme synchronization when configured.
 - JSON backup export.
 - Demo mode stored **in the current browser only** until cloud configuration exists.
 - Optional Google authentication, Supabase database and per-user row-level security after setup.

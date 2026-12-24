@@ -1,7 +1,7 @@
 # Rhythm v0.2 — Experience specification
 
 **Decision date:** 2026-12-24  
-**Status:** Implementation candidate on the feature branch; local quality checks passed, authenticated Preview review pending.  
+**Status:** Founder-approved personal alpha experience update; promotion to the existing production deployment authorized. Public-launch gates remain open.  
 **Release:** v0.2 Experience Update.  
 **Baseline:** v0.1 personal alpha; founder reports 19/19 initial integration checks passed, including mobile. This is a user-reported baseline, not a new independent security or accessibility audit.
 
@@ -98,7 +98,7 @@ Development branch: feature/v0.2-experience. Standard workflow: branch from main
 
 ## 8. Out of scope
 
-PWA installability, subtasks, keyboard shortcut catalog, data import, full workflow event history UI, real-time subscriptions, full analytics, Eisenhower view and custom domain purchase remain separate work. Public rollout still needs independent security, privacy, account-management and accessibility gates. The implementation candidate remains on the feature branch; no production release is approved.
+PWA installability, subtasks, keyboard shortcut catalog, data import, full workflow event history UI, real-time subscriptions, full analytics, Eisenhower view and custom domain purchase remain separate work. Public rollout still needs independent security, privacy, account-management and accessibility gates. Public deployment and registration remain out of scope; the founder approved promotion to the existing restricted personal alpha (section 11).
 
 ## 9. Implementation and validation record — 2026-12-24
 
@@ -118,3 +118,7 @@ Founder reported 11/12 v0.2 experience acceptance checks passed, with Wrapped la
 The Master board subtitle now reports global active work and capacity, including zero, singular/plural, at-limit and over-limit copy. The phone header places the existing labeled actions at top right and adds a small title gap. The welcome guide retains its wording and behavior, with subtle theme-aware stage dividers that adapt to the two-column mobile layout.
 
 Local verification: 15/15 Node tests, TypeScript, lint (one existing PostCSS warning), optimized build. Chromium synthetic demo tests confirmed horizontal and wrapped modes at 1920/1440/1280/1024/768px, same-browser saved preference after reload, switching back, one-stage view at 360/390px regardless of desktop preference, mobile action placement and no page overflow, project-view mobile controls, and light/dark visual checks. No browser page errors. Authenticated laptop/iPhone retest and production merge approval remain pending. No database, OAuth, RLS or production changes.
+
+## 11. Owner acceptance and production promotion
+
+The founder confirmed the outstanding Wrapped/persistence and targeted visual refinements on actual devices, with no further notes, and authorized merging the experience update to the existing production deployment. The wordmark punctuation is moved closer by reducing its flex gap from 10px to 3px; the icon, typography, color and spacing between icon and wordmark are unchanged. The earlier 11/12 experience acceptance record is now 12/12 by founder report. The full authenticated regression suite, independent security/accessibility checks and public registration gates have not been separately certified. Promotion is to the existing restricted personal alpha only; no OAuth audience, database, environment variable, or domain changes are authorized by this release.
