@@ -229,3 +229,12 @@ Local validation: 28/28 automated tests, typecheck and production build passed; 
 - Owner-approved sequencing: B.1 preview and explicit acceptance → C (installation/identity) → D (release validation, then promotion upon approval). B.2 editorial art direction is deferred until after this landing release. The owner prefers real, photographer-created imagery rather than generated lifestyle photos; document provenance and permission before incorporating any photo. See BRAND.md for photography direction. No imagery changes in B.1.
 
 Local validation: 30/30 tests passed; typecheck and production build passed; lint zero errors and the existing PostCSS warning. Owner real-device B.1 acceptance pending.
+
+
+## 18. Increment B.1 — focused hero and control follow-up
+
+- Founder reported B.1 acceptance at 4/5: mark alignment, navigation typography, light/dark consistency and prior B interactions passed; mobile hero hierarchy remains open. Desktop hero copy and layout are accepted.
+- Retain centred hero across widths. At 560px and below, use shorter visible equivalents for the two supporting lines (the desktop positioning and description stay unchanged). Avoid hard line breaks and overflow; aim for two lines per paragraph at normal phone widths, allowing reflow for narrow screens or enlarged text. Verify actual iPhone wrapping and balance before acceptance.
+- Animate only the word rhythm. through theme-aware gold, slate-blue and sage accents, once over 4.8 seconds, settling on gold. No arbitrary hue rotation, layout changes, flashing or continuous animation; reduced-motion users see static gold.
+- Retain monitor, sun and moon icons, cycle order and existing theme persistence. Layer the icons for a short scale/rotation/crossfade transition (morph-like, not SVG path interpolation). Theme and mobile-menu controls are transparent, including persistent touch focus, with 44px targets and visible keyboard focus. Dropdown content keeps its surface. Inter remains the control/body family, Manrope the display/navigation family.
+- Local tests 32/32, typecheck and build passed; lint zero errors, existing PostCSS warning. Real-device review pending; no new dependency, workspace/auth/database change, photo assets or production merge. Increment C remains gated by B.1 acceptance.

@@ -36,8 +36,8 @@ export default function Home(){
     <main id="main-content" className={styles.main}>
       <section className={styles.hero} aria-labelledby="hero-title">
         <h1 id="hero-title">Work in <span>rhythm.</span></h1>
-        <p className={styles.positioning}>A personal workspace for finding a sustainable rhythm across your commitments.</p>
-        <p className={styles.intro}>Organize your projects and tasks with a personal Kanban board.</p>
+        <p className={styles.positioning}><span className={styles.desktopCopy}>A personal workspace for finding a sustainable rhythm across your commitments.</span><span className={styles.mobileCopy}>Find a sustainable rhythm across your commitments.</span></p>
+        <p className={styles.intro}><span className={styles.desktopCopy}>Organize your projects and tasks with a personal Kanban board.</span><span className={styles.mobileCopy}>Your personal Kanban board for projects and tasks.</span></p>
         <WorkspaceLink/>
       </section>
       <ProductVisual/>

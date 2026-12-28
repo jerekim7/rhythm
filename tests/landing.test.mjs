@@ -101,6 +101,30 @@ test('mobile hero preserves the approved copy, centred layout and responsive hie
   assert.match(page,/A personal workspace for finding a sustainable rhythm across your commitments\./);
   assert.match(page,/Organize your projects and tasks with a personal Kanban board\./);
   assert.match(css,/\.hero\{text-align:center/);
-  assert.match(css,/\.positioning\{font-size:1rem;line-height:1\.5;max-width:33ch/);
-  assert.match(css,/\.intro\{font-size:\.9rem;line-height:1\.55;max-width:35ch/);
+  assert.match(css,/\.positioning\{font-size:1rem;line-height:1\.45;max-width:100%/);
+  assert.match(css,/\.intro\{font-size:\.94rem;line-height:1\.5;max-width:100%/);
+  assert.match(page,/Find a sustainable rhythm across your commitments\./);
+  assert.match(page,/Your personal Kanban board for projects and tasks\./);
+  assert.match(css,/\.mobileCopy\{display:none\}/);
+  assert.match(css,/\.desktopCopy\{display:none\}\.mobileCopy\{display:inline\}/);
+});
+
+test('hero colour motion uses a finite brand-derived cycle and respects reduced motion',()=>{
+  const css=readFileSync(new URL('../src/app/landing.module.css',import.meta.url),'utf8');
+  assert.match(css,/@media\(prefers-reduced-motion:no-preference\)\{\.hero h1 span\{animation:hero-colour 4\.8s ease-in-out 1/);
+  assert.match(css,/@keyframes hero-colour\{0%,100%\{color:var\(--landing-accent\)\}33%\{color:var\(--landing-motion-blue\)\}66%\{color:var\(--sage\)\}/);
+  assert.doesNotMatch(css,/hue-rotate/);
+});
+test('theme and mobile menu are transparent accessible controls with animated icon states',()=>{
+  const theme=readFileSync(new URL('../src/components/landing-theme.tsx',import.meta.url),'utf8');
+  const css=readFileSync(new URL('../src/app/globals.css',import.meta.url),'utf8');
+  const landing=readFileSync(new URL('../src/app/landing.module.css',import.meta.url),'utf8');
+  for(const [icon,mode] of [['Monitor','system'],['Sun','light'],['Moon','dark']]){
+    assert.ok(theme.includes('<'+icon+' data-active={theme==="'+mode+'"}'));
+  }
+  assert.match(css,/landing-theme-toggle:focus\{background:transparent\}/);
+  assert.match(css,/landing-theme-toggle:focus-visible\{outline:/);
+  assert.match(css,/landing-theme-icons svg\[data-active="true"\]\{opacity:1;transform:rotate\(0\) scale\(1\)/);
+  assert.match(landing,/mobileNavButton\{display:inline-grid;place-items:center;order:3;width:44px;height:44px;border:0;border-radius:10px;background:transparent/);
+  assert.match(css,/prefers-reduced-motion:reduce/);
 });

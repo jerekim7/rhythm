@@ -17,7 +17,7 @@ export function LandingTheme(){
     return()=>media.removeEventListener("change",apply);
   },[]);
   const next=nextAppearance(theme);
-  const Icon=theme==="system"?Monitor:theme==="light"?Sun:Moon;
+
   function cycle(){
     current.current=next;
     savePublicAppearance(next);
@@ -25,5 +25,5 @@ export function LandingTheme(){
     applyAppearance(next,window.matchMedia("(prefers-color-scheme: dark)"));
   }
   const description=`Appearance: ${theme}. Switch to ${next}.`;
-  return <button type="button" className="landing-theme-toggle" aria-label={description} title={description} onClick={cycle}><Icon size={20} strokeWidth={1.8} aria-hidden="true"/></button>;
+  return <button type="button" className="landing-theme-toggle" aria-label={description} title={description} onClick={cycle}><span className="landing-theme-icons" aria-hidden="true"><Monitor data-active={theme==="system"} size={20} strokeWidth={1.8}/><Sun data-active={theme==="light"} size={20} strokeWidth={1.8}/><Moon data-active={theme==="dark"} size={20} strokeWidth={1.8}/></span></button>;
 }
