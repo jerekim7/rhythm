@@ -40,3 +40,23 @@ test('icon theme control cycles through each mode and back to system',()=>{
   assert.match(theme,/savePublicAppearance\(next\)/);
   assert.doesNotMatch(theme,/<select/);
 });
+
+test('landing navigation is in-page and footer no longer advertises open source',()=>{
+  const page=readFileSync(new URL('../src/app/page.tsx',import.meta.url),'utf8');
+  const nav=readFileSync(new URL('../src/components/landing-nav.tsx',import.meta.url),'utf8');
+  for(const id of ['how-it-works','features','faq']){
+    assert.ok(page.includes(`id="${id}"`));
+    assert.ok(nav.includes(`#${id}`));
+  }
+  assert.doesNotMatch(page,/github\.com|open-source project/);
+  assert.match(page,/<details/);
+});
+test('reveal motion is optional and product images are manually selectable',()=>{
+  const reveal=readFileSync(new URL('../src/components/landing-reveal.tsx',import.meta.url),'utf8');
+  const visual=readFileSync(new URL('../src/components/product-visual.tsx',import.meta.url),'utf8');
+  assert.match(reveal,/IntersectionObserver/);
+  assert.match(reveal,/prefers-reduced-motion/);
+  assert.match(visual,/aria-pressed/);
+  assert.match(visual,/onPointerLeave/);
+  assert.match(visual,/prefers-reduced-motion/);
+});

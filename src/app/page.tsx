@@ -1,8 +1,11 @@
 import { LegacyAuthReturn } from "@/components/legacy-auth-return";
 import { LandingTheme } from "@/components/landing-theme";
 import { ProductVisual } from "@/components/product-visual";
-import { ArrowRight, Github } from "lucide-react";
+import { LandingReveal } from "@/components/landing-reveal";
+import { LandingNav } from "@/components/landing-nav";
+import { ArrowRight, Layers3, Target, Smartphone, Plus } from "lucide-react";
 import { LandingWorkflow } from "@/components/landing-workflow";
+import {screenshots} from "@/lib/product-screenshots";
 import Link from "next/link";
 import type { Metadata } from "next";
 import styles from "./landing.module.css";
@@ -13,13 +16,21 @@ export const metadata:Metadata={
   alternates:{canonical:"/"},
   openGraph:{title:"Rhythm — Work in rhythm",description:"A personal workspace for finding a sustainable rhythm across your commitments.",url:"https://workinrhythm.online/",siteName:"Rhythm",type:"website"},
 };
+const faqs=[
+  {question:"Who is Rhythm for?",answer:"Anyone managing several commitments on their own — students, professionals, creators, or people who want a clearer view of everyday tasks."},
+  {question:"Can anyone sign in?",answer:"Rhythm is currently in testing with approved accounts. Wider access has not been opened yet."},
+  {question:"Is Rhythm a paid product?",answer:"Pricing has not been announced. There is no payment flow in the current testing release."},
+  {question:"Can I work on my phone and laptop?",answer:"Yes. Sign in with the same approved Google account on each device to access your workspace. Rhythm currently needs a connection to save and sync changes."},
+  {question:"Do I have to stick to three tasks in progress?",answer:"Three is the default, not a rule you cannot change. Adjust your limit in Preferences. Rhythm warns you before you exceed it and lets you decide whether to proceed."},
+  {question:"Can other people see my tasks?",answer:"Rhythm is designed for personal, account-scoped workspaces rather than shared boards. Your tasks are not displayed on the public landing page."},
+];
 function Brand(){return <Link href="/" className={`${styles.brandLink} brand`} aria-label="Rhythm home"><span className="brand-mark" aria-hidden="true">↝</span>rhythm<span className="brand-dot" aria-hidden="true">.</span></Link>}
 function WorkspaceLink({className=""}:{className?:string}){return <Link className={`${styles.cta} ${className}`} href="/app" prefetch={false}>Open workspace <ArrowRight size={16} aria-hidden="true"/></Link>}
 export default function Home(){
   return <div className={styles.page}>
     <LegacyAuthReturn/>
     <header className={styles.header}>
-      <div className={styles.headerInner}><Brand/><div className={styles.headerActions}><LandingTheme/><WorkspaceLink className={styles.headerCta}/></div></div>
+      <div className={styles.headerInner}><Brand/><LandingNav hasPreview={screenshots.length>0}/><div className={styles.headerActions}><LandingTheme/><WorkspaceLink className={styles.headerCta}/></div></div>
     </header>
     <main id="main-content" className={styles.main}>
       <section className={styles.hero} aria-labelledby="hero-title">
@@ -29,16 +40,29 @@ export default function Home(){
         <WorkspaceLink/>
       </section>
       <ProductVisual/>
-      <section className={styles.workflow} aria-labelledby="flow-title">
-        <div className={styles.sectionIntro}><h2 id="flow-title">How Rhythm works</h2><p>From something on your mind to something you&apos;ve finished.</p></div>
-        <LandingWorkflow/>
-        <div className={styles.capabilities}>
-          <div><h3>One view across your projects</h3><p>Plan on the master board, or focus on an individual project.</p></div>
-          <div><h3>Make space for focused work</h3><p>See your available capacity and choose your own work-in-progress limit.</p></div>
-          <div><h3>Pick up where you left off</h3><p>Capture on your phone and find your tasks on your laptop when you sign in.</p></div>
-        </div>
+      <section id="how-it-works" className={styles.workflow} aria-labelledby="flow-title">
+        <LandingReveal>
+          <div className={styles.sectionIntro}><h2 id="flow-title">How Rhythm works</h2><p>From something on your mind to something you&apos;ve finished.</p></div>
+          <LandingWorkflow/>
+        </LandingReveal>
+      </section>
+      <section id="features" className={styles.features} aria-labelledby="features-title">
+        <LandingReveal>
+          <div className={styles.sectionIntro}><h2 id="features-title">One workspace. Your pace.</h2><p>See your commitments together, then choose what needs your attention.</p></div>
+          <div className={styles.capabilities}>
+            <div><Layers3 size={27} strokeWidth={1.6} aria-hidden="true"/><h3>One view across your projects</h3><p>Plan on the master board, or focus on an individual project.</p></div>
+            <div><Target size={27} strokeWidth={1.6} aria-hidden="true"/><h3>Make space for focused work</h3><p>See your available capacity and choose your own work-in-progress limit.</p></div>
+            <div><Smartphone size={27} strokeWidth={1.6} aria-hidden="true"/><h3>Pick up where you left off</h3><p>Capture on your phone and find your tasks on your laptop when you sign in.</p></div>
+          </div>
+        </LandingReveal>
+      </section>
+      <section id="faq" className={styles.faq} aria-labelledby="faq-title">
+        <LandingReveal>
+          <div className={styles.sectionIntro}><h2 id="faq-title">Frequently asked questions</h2></div>
+          <div className={styles.faqList}>{faqs.map(({question,answer})=><details key={question}><summary>{question}<Plus size={19} strokeWidth={1.8} aria-hidden="true"/></summary><p>{answer}</p></details>)}</div>
+        </LandingReveal>
       </section>
     </main>
-    <footer className={styles.footer}><div className={styles.footerInner}><div><Brand/><p>An independent open-source project.</p></div><a href="https://github.com/jerekim7/rhythm" className={styles.sourceLink}><Github size={18} aria-hidden="true"/> GitHub</a></div></footer>
+    <footer className={styles.footer}><div className={styles.footerInner}><div><Brand/><p>Work in rhythm.</p></div></div></footer>
   </div>;
 }

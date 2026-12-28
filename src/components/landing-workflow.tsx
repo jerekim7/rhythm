@@ -28,7 +28,7 @@ export function LandingWorkflow(){
     </ol>
     <div className={styles.example} id="workflow-example" role="status" aria-live="polite">
       <div className={styles.exampleTask}><span className={styles.exampleLabel}>Example task</span><strong>Draft About page copy</strong><span className={styles.exampleStage}>{selected.stage}</span></div>
-      <p>{selected.example}</p>
+      <p key={selected.stage}>{selected.example}</p>
     </div>
   </>;
 }
