@@ -219,3 +219,13 @@ Founder approved the revised hero/CTA and requested a more dynamic, spacious lan
 - Automated checks and founder visual acceptance are distinct. Preview review remains required for keyboard/mobile navigation, image legibility, tilt, reduced motion, sticky header, scroll reveal, FAQs and theme behavior before Increment C.
 
 Local validation: 28/28 automated tests, typecheck and production build passed; lint reported zero errors and the existing PostCSS warning. Actual preview acceptance is pending.
+
+
+## 17. Increment B.1 — landing typography and mark polish
+
+- Founder reported all nine Increment B acceptance items passed on laptop and iPhone. This is founder-reported acceptance, not an independent comprehensive accessibility or security audit.
+- Founder then approved a narrow B.1 preview revision: Manrope navigation links (medium/semibold), a fixed inline vector rendition of the existing curved forward arrow centred within the existing rounded-square lockup, and slightly more compact mobile hero text, line heights, spacing and balanced wrapping. Header/footer positioning, centre alignment, headline, copy, CTA, colour tokens, screenshot selector/tilt, sticky navigation, FAQ, and section order remain unchanged. The arrow is redrawn for consistent browser rendering; review its fidelity in preview before reusing the mark in workspace or Home Screen assets.
+- Retest the visual hierarchy on phone, consistent icon alignment in both themes and on desktop, desktop/menu link typography, and the nine accepted B behaviours. No new dependencies, authentication changes, personal data, or production promotion.
+- Owner-approved sequencing: B.1 preview and explicit acceptance → C (installation/identity) → D (release validation, then promotion upon approval). B.2 editorial art direction is deferred until after this landing release. The owner prefers real, photographer-created imagery rather than generated lifestyle photos; document provenance and permission before incorporating any photo. See BRAND.md for photography direction. No imagery changes in B.1.
+
+Local validation: 30/30 tests passed; typecheck and production build passed; lint zero errors and the existing PostCSS warning. Owner real-device B.1 acceptance pending.

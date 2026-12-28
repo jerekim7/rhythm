@@ -2,6 +2,7 @@ import { LegacyAuthReturn } from "@/components/legacy-auth-return";
 import { LandingTheme } from "@/components/landing-theme";
 import { ProductVisual } from "@/components/product-visual";
 import { LandingReveal } from "@/components/landing-reveal";
+import { RhythmMark } from "@/components/rhythm-mark";
 import { LandingNav } from "@/components/landing-nav";
 import { ArrowRight, Layers3, Target, Smartphone, Plus, Linkedin } from "lucide-react";
 import { LandingWorkflow } from "@/components/landing-workflow";
@@ -24,7 +25,7 @@ const faqs=[
   {question:"Do I have to stick to three tasks in progress?",answer:"Three is the default, not a rule you cannot change. Adjust your limit in Preferences. Rhythm warns you before you exceed it and lets you decide whether to proceed."},
   {question:"Can other people see my tasks?",answer:"Rhythm is designed for personal, account-scoped workspaces rather than shared boards. Your tasks are not displayed on the public landing page."},
 ];
-function Brand(){return <Link href="/" className={`${styles.brandLink} brand`} aria-label="Rhythm home"><span className="brand-mark" aria-hidden="true">↝</span>rhythm<span className="brand-dot" aria-hidden="true">.</span></Link>}
+function Brand(){return <Link href="/" className={`${styles.brandLink} brand`} aria-label="Rhythm home"><span className="brand-mark" aria-hidden="true"><RhythmMark/></span>rhythm<span className="brand-dot" aria-hidden="true">.</span></Link>}
 function WorkspaceLink({className=""}:{className?:string}){return <Link className={`${styles.cta} ${className}`} href="/app" prefetch={false}>Open workspace <ArrowRight size={16} aria-hidden="true"/></Link>}
 export default function Home(){
   return <div className={styles.page}>

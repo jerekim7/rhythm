@@ -81,3 +81,26 @@ test('footer links to the approved founder LinkedIn profile',()=>{
   assert.match(page,/aria-label="Connect with Jeremy Kimingiri on LinkedIn/);
   assert.doesNotMatch(page,/github\.com|open-source project/);
 });
+
+test('landing uses a centred fixed vector mark and Manrope navigation',()=>{
+  const page=readFileSync(new URL('../src/app/page.tsx',import.meta.url),'utf8');
+  const mark=readFileSync(new URL('../src/components/rhythm-mark.tsx',import.meta.url),'utf8');
+  const css=readFileSync(new URL('../src/app/landing.module.css',import.meta.url),'utf8');
+  assert.match(page,/<RhythmMark\/>/);
+  assert.doesNotMatch(page,/↝/);
+  assert.match(mark,/viewBox="0 0 24 16"/);
+  assert.match(mark,/stroke="currentColor"/);
+  assert.match(mark,/aria-hidden="true"/);
+  assert.match(css,/\.brandLink :global\(\.brand-mark\) svg\{display:block/);
+  assert.match(css,/\.nav a\{font-family:var\(--font-manrope\)/);
+});
+
+test('mobile hero preserves the approved copy, centred layout and responsive hierarchy',()=>{
+  const page=readFileSync(new URL('../src/app/page.tsx',import.meta.url),'utf8');
+  const css=readFileSync(new URL('../src/app/landing.module.css',import.meta.url),'utf8');
+  assert.match(page,/A personal workspace for finding a sustainable rhythm across your commitments\./);
+  assert.match(page,/Organize your projects and tasks with a personal Kanban board\./);
+  assert.match(css,/\.hero\{text-align:center/);
+  assert.match(css,/\.positioning\{font-size:1rem;line-height:1\.5;max-width:33ch/);
+  assert.match(css,/\.intro\{font-size:\.9rem;line-height:1\.55;max-width:35ch/);
+});
