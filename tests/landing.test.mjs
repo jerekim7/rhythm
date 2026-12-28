@@ -49,7 +49,7 @@ test('landing navigation is in-page and footer no longer advertises open source'
     assert.ok(nav.includes(`#${id}`));
   }
   assert.doesNotMatch(page,/github\.com|open-source project/);
-  assert.match(page,/<details/);
+  assert.match(page,/<LandingReveal as="details"/);
 });
 test('reveal motion is optional and product images are manually selectable',()=>{
   const reveal=readFileSync(new URL('../src/components/landing-reveal.tsx',import.meta.url),'utf8');
@@ -111,7 +111,7 @@ test('mobile hero preserves the approved copy, centred layout and responsive hie
 
 test('hero colour motion uses a finite brand-derived cycle and respects reduced motion',()=>{
   const css=readFileSync(new URL('../src/app/landing.module.css',import.meta.url),'utf8');
-  assert.match(css,/@media\(prefers-reduced-motion:no-preference\)\{\.hero h1 span\{animation:hero-colour 4\.8s ease-in-out 1/);
+  assert.match(css,/@media\(prefers-reduced-motion:no-preference\)\{\.hero h1 span\{animation:hero-colour 9s ease-in-out 1/);
   assert.match(css,/@keyframes hero-colour\{0%,100%\{color:var\(--landing-accent\)\}33%\{color:var\(--landing-motion-blue\)\}66%\{color:var\(--sage\)\}/);
   assert.doesNotMatch(css,/hue-rotate/);
 });
@@ -127,4 +127,29 @@ test('theme and mobile menu are transparent accessible controls with animated ic
   assert.match(css,/landing-theme-icons svg\[data-active="true"\]\{opacity:1;transform:rotate\(0\) scale\(1\)/);
   assert.match(landing,/mobileNavButton\{display:inline-grid;place-items:center;order:3;width:44px;height:44px;border:0;border-radius:10px;background:transparent/);
   assert.match(css,/prefers-reduced-motion:reduce/);
+});
+
+test('scroll reveals target the individual workflow stages, features and FAQ details without hiding parent sections',()=>{
+  const page=readFileSync(new URL('../src/app/page.tsx',import.meta.url),'utf8');
+  const workflow=readFileSync(new URL('../src/components/landing-workflow.tsx',import.meta.url),'utf8');
+  const reveal=readFileSync(new URL('../src/components/landing-reveal.tsx',import.meta.url),'utf8');
+  const css=readFileSync(new URL('../src/app/landing.module.css',import.meta.url),'utf8');
+  assert.match(workflow,/<LandingReveal as="li"/);
+  assert.match(page,/<LandingReveal><Layers3/);
+  assert.match(page,/<LandingReveal><Target/);
+  assert.match(page,/<LandingReveal><Smartphone/);
+  assert.match(page,/<LandingReveal as="details" key=\{question\}><summary>/);
+  assert.match(reveal,/observer.observe\(node\)/);
+  assert.match(reveal,/observer.disconnect\(\)/);
+  assert.match(reveal,/onFocusCapture/);
+  assert.match(css,/--reveal-delay:240ms/);
+  assert.match(css,/:focus-within\{opacity:1!important;translate:none!important;animation:none!important/);
+  assert.match(css,/\[data-landing-reveal\]\[data-reveal\]\{opacity:1;translate:none;animation:none/);
+});
+test('footer displays the requested copyright notice centred on desktop and mobile',()=>{
+  const page=readFileSync(new URL('../src/app/page.tsx',import.meta.url),'utf8');
+  const css=readFileSync(new URL('../src/app/landing.module.css',import.meta.url),'utf8');
+  assert.match(page,/<p className=\{styles.copyright\}>© 2026 Rhythm<\/p>/);
+  assert.match(css,/\.footerInner\{display:grid;grid-template-columns:minmax\(0,1fr\) auto minmax\(0,1fr\)/);
+  assert.match(css,/\.footerInner \.copyright\{grid-column:1\/-1;grid-row:2;justify-self:center/);
 });

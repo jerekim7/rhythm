@@ -114,3 +114,8 @@ Brand revisions should be versioned in this file and reviewed with the owner, wi
 
 - Founder accepted the centred vector mark on phone and desktop. For the public landing only, the hero's accent word may move gently through theme-aware gold, slate-blue and sage, settling on gold within five seconds. Static gold under reduced motion. Use explicit palette-derived colours rather than uncontrolled hue rotation.
 - Preserve full desktop positioning; mobile may use concise equivalent copy to keep the hierarchy readable. Inter remains the intentional face for buttons, pills and body text; Manrope for headings, wordmark and navigation. Icon-only theme and mobile menu controls have transparent surfaces and accessible focus/target sizes. Maintain a restrained, morph-like transition between existing theme symbols.
+
+
+### Final landing polish (2026-12-29)
+
+Founder accepted all five B.1 checks. Subsequent founder-requested changes: the hero accent's finite colour cycle is now 9 seconds (supersedes the earlier under-five-second timing), with no positional movement and static gold for reduced motion. Reveal cards and FAQ rows individually as they enter the viewport, with restrained stagger for simultaneous entries; preserve immediate keyboard access. The footer uses the centred visual notice © 2026 Rhythm, fixed to the first publication year, without changing the existing repository licence or making new legal ownership claims.

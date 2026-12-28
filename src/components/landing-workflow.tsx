@@ -1,6 +1,7 @@
 "use client";
 import {useState} from "react";
 import {CircleCheck, Inbox, ListChecks, Target} from "lucide-react";
+import {LandingReveal} from "@/components/landing-reveal";
 import styles from "@/app/landing.module.css";
 
 const stages=[
@@ -14,21 +15,23 @@ export function LandingWorkflow(){
   const [active,setActive]=useState(0);
   const selected=stages[active];
   return <>
-    <p className={styles.workflowHint} id="workflow-hint">Select a stage to follow an example task.</p>
+    <LandingReveal className={styles.workflowHint} id="workflow-hint">Select a stage to follow an example task.</LandingReveal>
     <ol className={styles.stages} aria-describedby="workflow-hint">
       {stages.map(({label,stage,description,icon:Icon},index)=>
-        <li key={stage} className={styles.stage}>
+        <LandingReveal as="li" key={stage} className={styles.stage}>
           <button className={styles.stageButton} type="button" aria-pressed={index===active} aria-controls="workflow-example" onClick={()=>setActive(index)}>
             <Icon className={`${styles.stageIcon} ${styles[`stage${index}`]}`} size={29} strokeWidth={1.65} aria-hidden="true"/>
             <span className={styles.stageName}>{stage}</span>
             <span className={styles.stageTitle}>{label}</span>
             <span className={styles.stageDescription}>{description}</span>
           </button>
-        </li>)}
+        </LandingReveal>)}
     </ol>
+    <LandingReveal>
     <div className={styles.example} id="workflow-example" role="status" aria-live="polite">
       <div className={styles.exampleTask}><span className={styles.exampleLabel}>Example task</span><strong>Draft About page copy</strong><span className={styles.exampleStage}>{selected.stage}</span></div>
       <p key={selected.stage}>{selected.example}</p>
     </div>
+    </LandingReveal>
   </>;
 }
