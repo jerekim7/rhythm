@@ -2,7 +2,7 @@
 
 **Version:** 1.0  
 **Decision date:** 2026-12-24  
-**Status:** Founder-approved product decisions. Increment A accepted on preview (founder-reported); Increment B landing structure implemented on feature/v0.3-discovery-access. Authentic screenshot and review pending; production promotion remains pending.  
+**Status:** Founder-approved product decisions. Increment A accepted on preview (founder-reported); Increment B landing structure implemented on feature/v0.3-discovery-access. Founder-approved authentic screenshots integrated; preview review and production promotion remain pending.  
 **Release:** v0.3 Discovery & Access (personal alpha)  
 **Scope:** Public introduction, workspace access, branded Home Screen installation, and the necessary routing/authentication/metadata changes.
 
@@ -53,9 +53,9 @@ Use one concise page, with anchored sections only when useful. The page must wor
 | --- | --- | --- |
 | 1 | Header | Brand links to /. One primary “Open workspace” link to /app; compact theme selector. No hamburger unless actual navigation requires it; no dead links. |
 | 2 | Hero | H1 “Work in rhythm.” Positioning line: “A personal workspace for finding a sustainable rhythm across your commitments.” Brief product category/context if not otherwise apparent (“A personal Kanban board for managing tasks across your projects.”). Primary CTA clearly visible without requiring a long scroll. |
-| 3 | Product visual | One authentic, current v0.2/v0.3 workspace screenshot with synthetic data, below hero, sufficient legibility at desktop; crop/scale appropriately for mobile without making essential content unreadable. Provide descriptive alt text, reserved image dimensions and optimized encoding. A separate true mobile screenshot or light/dark variant is optional if needed and can be captured without extra user data or dependencies. No fake device frame or interactive demo. |
+| 3 | Product visual | Two authentic founder-approved captures of the testing workspace, below hero. Manual Overview/Board selection, responsive sizing, descriptive alt text, reserved image dimensions and framework image optimization. Subtle mouse-only tilt; static on touch/reduced motion. Both captures are light-mode desktop views, not theme variants. No fabricated device frame or live workspace demo. |
 | 4 | Workflow / value | Concisely explain Capture (Backlog), Prepare (Ready), Focus (In Progress), Complete (Done). Show global capacity, all-project overview and phone-to-laptop access in ordinary language. A brief synthetic example may aid understanding, but avoid redundant marketing cards. |
-| 5 | Footer | Existing wordmark/independent open-source identity, link to jerekim7/rhythm, optionally repeat workspace CTA if it aids navigation. Include privacy/terms links only when genuine published documents exist. No false social links or dummy content. |
+| 5 | Footer | Existing wordmark, brand tagline and founder-approved LinkedIn profile icon; no GitHub or open-source marketing link. Include privacy/terms links only when genuine published documents exist. No false social links or dummy content. |
 
 Copy tone: calm, direct, practical, human. Use no fabricated testimonials, productivity guarantees, comparative claims, vanity metrics, corporate buzzwords, guilt, countdowns, fake pricing, or repetitive taglines. Keep descriptions concise. Draft support copy in the table is editable in preview; hero and CTA decisions are locked unless the founder requests a change.
 
@@ -126,7 +126,7 @@ Record environment, browser/device, date, pass/fail/not tested, evidence or defe
 | --- | --- |
 | A01 Anonymous landing | Root loads, clear hero and CTA, no authentication or task data leakage. |
 | A02 Screenshot | Real, sanitized, responsive, visually faithful to current board; no private account details or metadata. |
-| A03 Header/footer | Brand/CTA/theme/GitHub links usable; no dead privacy/terms links. |
+| A03 Header/footer | Brand/CTA/theme/section navigation and founder LinkedIn link usable; no dead privacy/terms links. |
 | A04 Desktop/mobile | No overflow at target widths; text remains readable, CTA easy to tap, zoom preserved. |
 | A05 Theme | Light/dark/system and manual persistence across routes; no inconsistency or account leakage. |
 | A06 Anonymous /app | Existing sign-in card; no board flash; Google cancellation/error handled. |
@@ -209,3 +209,13 @@ Founder approved the revised hero/CTA and requested a more dynamic, spacious lan
 - Founder provided two actual light-mode views (workspace overview and board). A standalone screenshot selector and cursor-responsive perspective component is prepared, with descriptive labels, no autoplay and static touch/reduced-motion fallback. Screenshots contain identifying and project/task information; explicit approval to publish or sanitized replacement is pending. No personal screenshots stored in Git; the preview section and link remain absent until approved assets are present. The two views are not light/dark variants.
 - Remove the public landing GitHub link and open-source marketing description; use the brand tagline in the footer. Founder is reconsidering open-source status. Repository visibility, existing MIT licence, history, README and production are not changed by this preview. LinkedIn link awaits the exact founder-supplied URL.
 - Local checks: 26/26 automated tests, typecheck, lint zero errors (existing PostCSS warning), build pass. Actual mobile/keyboard, reduced-motion and screenshot interaction acceptance pending; no authenticated workspace or database changes.
+
+
+## 16. Increment B — approved product screenshots and founder profile (2026-12-28)
+
+- Founder explicitly approved publishing both supplied captures unchanged, including the visible first-name greeting and sample project/task details from the dedicated testing account. These specific screenshots are approved public marketing assets, not reusable personal-data fixtures. No access to the founder's live workspace, no account identifiers, email addresses, tokens, or browser chrome. PNG chunk inspection found only image/color/resolution chunks; originals preserved byte-for-byte.
+- `public/workspace/overview.png` (1918×825) shows master-board stats, global capacity, navigation and filters; `public/workspace/board.png` (1918×828) shows the four stages, six sample cards and their project, priority and date information. Both were captured in light mode. Manual Overview/Board selection, responsive Next Image rendering, subtle desktop pointer tilt and reduced-motion/touch fallback. No autoplay, fabricated imagery, or live access to task data.
+- Footer now links to the exact founder-supplied LinkedIn profile, with an accessible icon and new-tab disclosure. GitHub/open-source marketing links remain removed. No change to repository visibility or existing license, workspace, auth, Supabase, or production.
+- Automated checks and founder visual acceptance are distinct. Preview review remains required for keyboard/mobile navigation, image legibility, tilt, reduced motion, sticky header, scroll reveal, FAQs and theme behavior before Increment C.
+
+Local validation: 28/28 automated tests, typecheck and production build passed; lint reported zero errors and the existing PostCSS warning. Actual preview acceptance is pending.

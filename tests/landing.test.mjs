@@ -60,3 +60,24 @@ test('reveal motion is optional and product images are manually selectable',()=>
   assert.match(visual,/onPointerLeave/);
   assert.match(visual,/prefers-reduced-motion/);
 });
+
+test('approved workspace screenshots exist with their original dimensions and manual view labels',async()=>{
+  const {screenshots}=await import('../src/lib/product-screenshots.ts');
+  assert.deepEqual(screenshots.map(shot=>shot.label),['Overview','Board']);
+  for(const shot of screenshots){
+    const image=readFileSync(new URL('../public'+shot.src,import.meta.url));
+    assert.equal(image.toString('hex',0,8),'89504e470d0a1a0a');
+    assert.equal(image.readUInt32BE(16),shot.width);
+    assert.equal(image.readUInt32BE(20),shot.height);
+    assert.ok(shot.alt.length>20);
+    assert.ok(shot.description.length>20);
+  }
+});
+
+test('footer links to the approved founder LinkedIn profile',()=>{
+  const page=readFileSync(new URL('../src/app/page.tsx',import.meta.url),'utf8');
+  assert.match(page,/href="https:\/\/www\.linkedin\.com\/in\/jeremy-kimingiri-5b8649290\/"/);
+  assert.match(page,/rel="noopener noreferrer"/);
+  assert.match(page,/aria-label="Connect with Jeremy Kimingiri on LinkedIn/);
+  assert.doesNotMatch(page,/github\.com|open-source project/);
+});

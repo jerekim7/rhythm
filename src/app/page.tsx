@@ -3,7 +3,7 @@ import { LandingTheme } from "@/components/landing-theme";
 import { ProductVisual } from "@/components/product-visual";
 import { LandingReveal } from "@/components/landing-reveal";
 import { LandingNav } from "@/components/landing-nav";
-import { ArrowRight, Layers3, Target, Smartphone, Plus } from "lucide-react";
+import { ArrowRight, Layers3, Target, Smartphone, Plus, Linkedin } from "lucide-react";
 import { LandingWorkflow } from "@/components/landing-workflow";
 import {screenshots} from "@/lib/product-screenshots";
 import Link from "next/link";
@@ -63,6 +63,6 @@ export default function Home(){
         </LandingReveal>
       </section>
     </main>
-    <footer className={styles.footer}><div className={styles.footerInner}><div><Brand/><p>Work in rhythm.</p></div></div></footer>
+    <footer className={styles.footer}><div className={styles.footerInner}><div><Brand/><p>Work in rhythm.</p></div><a className={styles.sourceLink} href="https://www.linkedin.com/in/jeremy-kimingiri-5b8649290/" target="_blank" rel="noopener noreferrer" aria-label="Connect with Jeremy Kimingiri on LinkedIn (opens in a new tab)" title="Connect on LinkedIn"><Linkedin size={21} aria-hidden="true"/></a></div></footer>
   </div>;
 }
