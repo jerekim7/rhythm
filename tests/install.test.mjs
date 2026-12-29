@@ -51,3 +51,10 @@ test('installation is optional settings-only guidance, not a forced browser prom
   assert.doesNotMatch(help,/beforeinstallprompt|serviceWorker|Notification\.requestPermission/);
   assert.doesNotMatch(read('src/app/page.tsx').toString(),/InstallHelp/);
 });
+test('Home Screen master contains only the full-bleed background and larger borderless mark',()=>{
+  const svg=read('public/icons/rhythm-maskable.svg').toString();
+  assert.equal((svg.match(/<rect\b/g)||[]).length,1);
+  assert.match(svg,/translate\(58 124\) scale\(16\.5\)/);
+  assert.doesNotMatch(svg,/stroke-opacity|\brx=/);
+  assert.deepEqual(read('public/icons/rhythm-512.png'),read('public/icons/rhythm-maskable-512.png'));
+});
