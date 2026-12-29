@@ -65,7 +65,7 @@ export default function Home(){
       </section>
       <ProductVisual/>
       <section id="how-it-works" className={styles.workflow} aria-labelledby="flow-title">
-        <LandingReveal className={styles.sectionIntro}><h2 id="flow-title">How Rhythm works</h2><p>From something on your mind to something you&apos;ve finished.</p></LandingReveal>
+        <LandingReveal className={styles.sectionIntro}><h2 id="flow-title">How Rhythm works</h2><p>From something on your mind to<br className={styles.workflowMobileBreak}/> something you&apos;ve finished.</p></LandingReveal>
         <LandingWorkflow/>
       </section>
       <section id="features" className={styles.features} aria-labelledby="features-title">
@@ -88,6 +88,6 @@ export default function Home(){
         <div className={styles.faqList}>{faqs.map(({question,answer})=><LandingReveal as="details" key={question}><summary>{question}<Plus size={19} strokeWidth={1.8} aria-hidden="true"/></summary><p>{answer}</p></LandingReveal>)}</div>
       </section>
     </main>
-    <footer className={styles.footer}><div className={styles.footerInner}><div><Brand/><p>Work in rhythm.</p></div><p className={styles.copyright}>© 2026 Rhythm</p><a className={styles.sourceLink} href="https://www.linkedin.com/in/jeremy-kimingiri-5b8649290/" target="_blank" rel="noopener noreferrer" aria-label="Connect with Jeremy Kimingiri on LinkedIn (opens in a new tab)" title="Connect on LinkedIn"><Linkedin size={21} aria-hidden="true"/></a></div></footer>
+    <footer className={styles.footer}><div className={styles.footerInner}><div><Brand/><p>Work in rhythm.</p></div><p className={styles.copyright}>© 2026 Rhythm.</p><a className={styles.sourceLink} href="https://www.linkedin.com/in/jeremy-kimingiri-5b8649290/" target="_blank" rel="noopener noreferrer" aria-label="Connect with Jeremy Kimingiri on LinkedIn (opens in a new tab)" title="Connect on LinkedIn"><Linkedin size={21} aria-hidden="true"/></a></div></footer>
   </div>;
 }

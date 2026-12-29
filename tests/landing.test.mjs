@@ -149,7 +149,7 @@ test('scroll reveals target the individual workflow stages, features and FAQ det
 test('footer displays the requested copyright notice centred on desktop and mobile',()=>{
   const page=readFileSync(new URL('../src/app/page.tsx',import.meta.url),'utf8');
   const css=readFileSync(new URL('../src/app/landing.module.css',import.meta.url),'utf8');
-  assert.match(page,/<p className=\{styles.copyright\}>© 2026 Rhythm<\/p>/);
+  assert.match(page,/<p className=\{styles.copyright\}>© 2026 Rhythm\.<\/p>/);
   assert.match(css,/\.footerInner\{display:grid;grid-template-columns:minmax\(0,1fr\) auto minmax\(0,1fr\)/);
   assert.match(css,/\.footerInner \.copyright\{grid-column:1\/-1;grid-row:2;justify-self:center/);
 });
@@ -229,4 +229,13 @@ test('editorial spacing expands the text stack without shifting the portrait or 
   assert.match(css,/\.features \.editorialIntro\{[^}]*text-align:left/);
   assert.match(css,/\.editorialFrame\{overflow:hidden;aspect-ratio:2\/3/);
   assert.match(css,/\.editorialFrame\{aspect-ratio:4\/5\}/);
+});
+
+test('phone-only editorial spacing, centered icons and workflow line break preserve approved desktop rules',()=>{
+  const page=readFileSync(new URL('../src/app/page.tsx',import.meta.url),'utf8');
+  const css=readFileSync(new URL('../src/app/landing.module.css',import.meta.url),'utf8');
+  assert.match(page,/From something on your mind to<br className=\{styles\.workflowMobileBreak\}\/> something you&apos;ve finished\./);
+  assert.match(css,/\.workflowMobileBreak\{display:none\}/);
+  assert.match(css,/@media\(max-width:560px\)\{\s*\.workflowMobileBreak\{display:inline\}\s*\.features\{padding-bottom:28px\}\s*\.editorialLayout \.capabilities\{margin-top:48px\}\s*\.editorialLayout \.capabilities svg\{width:24px;height:24px;align-self:center;justify-self:center;margin:0\}/);
+  assert.match(css,/\.editorialLayout \.capabilities svg\{grid-row:1\/3;margin:2px 0 0\}/);
 });

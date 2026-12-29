@@ -176,6 +176,7 @@
 }
 .features .editorialIntro{grid-area:intro;align-self:end;max-width:100%;margin:0 0 24px;text-align:left}
 .editorialIntro h2{text-wrap:balance}
+.workflowMobileBreak{display:none}
 .editorialIntro p{text-wrap:pretty;max-width:480px}
 .editorialPhoto{grid-area:photo;align-self:center;min-width:0;--reveal-duration:.95s}
 .editorialFrame{overflow:hidden;aspect-ratio:2/3;border-radius:16px;background:var(--surface)}
@@ -202,6 +203,13 @@
   .editorialFrame{aspect-ratio:4/5}
   .editorialLayout .capabilities{margin-top:6px}
   .editorialLayout .capabilities>div{padding:24px 0}
+}
+/* Phone-only polish: move the approved feature stack into the unused space below. */
+@media(max-width:560px){
+  .workflowMobileBreak{display:inline}
+  .features{padding-bottom:28px}
+  .editorialLayout .capabilities{margin-top:48px}
+  .editorialLayout .capabilities svg{width:24px;height:24px;align-self:center;justify-self:center;margin:0}
 }
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
   .editorialFrame:hover .editorialImage{transform:scale(1.035)}
