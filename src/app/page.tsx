@@ -8,6 +8,7 @@ import { ArrowRight, Layers3, Target, Smartphone, Plus, Linkedin } from "lucide-
 import { LandingWorkflow } from "@/components/landing-workflow";
 import {screenshots} from "@/lib/product-screenshots";
 import Link from "next/link";
+import Image from "next/image";
 import type { Metadata } from "next";
 import styles from "./landing.module.css";
 
@@ -64,22 +65,29 @@ export default function Home(){
       </section>
       <ProductVisual/>
       <section id="how-it-works" className={styles.workflow} aria-labelledby="flow-title">
-        <LandingReveal className={styles.sectionIntro}><h2 id="flow-title">How Rhythm works</h2><p>From something on your mind to something you&apos;ve finished.</p></LandingReveal>
+        <LandingReveal className={styles.sectionIntro}><h2 id="flow-title">How Rhythm works</h2><p>From something on your mind to<br className={styles.workflowMobileBreak}/> something you&apos;ve finished.</p></LandingReveal>
         <LandingWorkflow/>
       </section>
       <section id="features" className={styles.features} aria-labelledby="features-title">
-        <LandingReveal className={styles.sectionIntro}><h2 id="features-title">One workspace. Your pace.</h2><p>See your commitments together, then choose what needs your attention.</p></LandingReveal>
+        <div className={styles.editorialLayout}>
+          <LandingReveal className={`${styles.sectionIntro} ${styles.editorialIntro}`}><h2 id="features-title">One workspace. Your pace.</h2><p>See your commitments together, then choose what needs your attention.</p></LandingReveal>
+          <LandingReveal className={styles.editorialPhoto}>
+            <div className={styles.editorialFrame}>
+              <Image src="/editorial/workspace.webp" width={1365} height={2047} alt="A warmly lit personal desk with a curved monitor, keyboard, plants and framed artwork." sizes="(max-width: 560px) calc(100vw - 32px), (max-width: 860px) min(92vw, 540px), (max-width: 1240px) 42vw, 460px" loading="lazy" className={styles.editorialImage}/>
+            </div>
+          </LandingReveal>
           <div className={styles.capabilities}>
             <LandingReveal><Layers3 size={27} strokeWidth={1.6} aria-hidden="true"/><h3>One view across your projects</h3><p>Plan on the master board, or focus on an individual project.</p></LandingReveal>
             <LandingReveal><Target size={27} strokeWidth={1.6} aria-hidden="true"/><h3>Make space for focused work</h3><p>See your available capacity and choose your own work-in-progress limit.</p></LandingReveal>
             <LandingReveal><Smartphone size={27} strokeWidth={1.6} aria-hidden="true"/><h3>Pick up where you left off</h3><p>Capture on your phone and find your tasks on your laptop when you sign in.</p></LandingReveal>
           </div>
+        </div>
       </section>
       <section id="faq" className={styles.faq} aria-labelledby="faq-title">
         <LandingReveal className={styles.sectionIntro}><h2 id="faq-title">Frequently asked questions</h2></LandingReveal>
         <div className={styles.faqList}>{faqs.map(({question,answer})=><LandingReveal as="details" key={question}><summary>{question}<Plus size={19} strokeWidth={1.8} aria-hidden="true"/></summary><p>{answer}</p></LandingReveal>)}</div>
       </section>
     </main>
-    <footer className={styles.footer}><div className={styles.footerInner}><div><Brand/><p>Work in rhythm.</p></div><p className={styles.copyright}>© 2026 Rhythm</p><a className={styles.sourceLink} href="https://www.linkedin.com/in/jeremy-kimingiri-5b8649290/" target="_blank" rel="noopener noreferrer" aria-label="Connect with Jeremy Kimingiri on LinkedIn (opens in a new tab)" title="Connect on LinkedIn"><Linkedin size={21} aria-hidden="true"/></a></div></footer>
+    <footer className={styles.footer}><div className={styles.footerInner}><div><Brand/><p>Work in rhythm.</p></div><p className={styles.copyright}>© 2026 Rhythm.</p><a className={styles.sourceLink} href="https://www.linkedin.com/in/jeremy-kimingiri-5b8649290/" target="_blank" rel="noopener noreferrer" aria-label="Connect with Jeremy Kimingiri on LinkedIn (opens in a new tab)" title="Connect on LinkedIn"><Linkedin size={21} aria-hidden="true"/></a></div></footer>
   </div>;
 }

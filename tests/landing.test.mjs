@@ -149,7 +149,7 @@ test('scroll reveals target the individual workflow stages, features and FAQ det
 test('footer displays the requested copyright notice centred on desktop and mobile',()=>{
   const page=readFileSync(new URL('../src/app/page.tsx',import.meta.url),'utf8');
   const css=readFileSync(new URL('../src/app/landing.module.css',import.meta.url),'utf8');
-  assert.match(page,/<p className=\{styles.copyright\}>© 2026 Rhythm<\/p>/);
+  assert.match(page,/<p className=\{styles.copyright\}>© 2026 Rhythm\.<\/p>/);
   assert.match(css,/\.footerInner\{display:grid;grid-template-columns:minmax\(0,1fr\) auto minmax\(0,1fr\)/);
   assert.match(css,/\.footerInner \.copyright\{grid-column:1\/-1;grid-row:2;justify-self:center/);
 });
@@ -189,4 +189,66 @@ test('landing discovery metadata identifies the product and creator without inde
   assert.match(root,/VERCEL_ENV==="production"\?\{index:true,follow:true\}:\{index:false,follow:false\}/);
   assert.match(workspace,/robots:\{index:false,follow:false\}/);
   assert.match(robots,/userAgent:"\*",allow:"\/"/);
+});
+
+test('editorial features use the approved local portrait, accessible text and responsive reading order',()=>{
+  const page=readFileSync(new URL('../src/app/page.tsx',import.meta.url),'utf8');
+  const css=readFileSync(new URL('../src/app/landing.module.css',import.meta.url),'utf8');
+  const photo=readFileSync(new URL('../public/editorial/workspace.webp',import.meta.url));
+  assert.equal(photo.toString('ascii',0,4),'RIFF');
+  assert.equal(photo.toString('ascii',8,12),'WEBP');
+  assert.ok(photo.length<200_000);
+  assert.match(page,/src="\/editorial\/workspace\.webp" width=\{1365\} height=\{2047\} alt="[^"]+" sizes="[^"]+" loading="lazy"/);
+  assert.match(page,/className=\{styles\.editorialPhoto\}/);
+  assert.ok(page.indexOf('id="features-title"')<page.indexOf('src="/editorial/workspace.webp"'));
+  assert.ok(page.indexOf('src="/editorial/workspace.webp"')<page.indexOf('className={styles.capabilities}'));
+  assert.match(css,/grid-template-areas:"\. photo" "intro photo" "features photo" "\. photo"/);
+  assert.match(css,/grid-template-areas:"intro" "photo" "features"/);
+  assert.match(css,/max-width:1080px;margin-inline:auto/);
+  assert.match(css,/--reveal-duration:\.95s/);
+});
+
+test('editorial and hero hover zoom preserve the tilt and respect motion preferences',()=>{
+  const css=readFileSync(new URL('../src/app/landing.module.css',import.meta.url),'utf8');
+  const visual=readFileSync(new URL('../src/components/product-visual.tsx',import.meta.url),'utf8');
+  assert.match(css,/@media\(hover:hover\) and \(pointer:fine\) and \(prefers-reduced-motion:no-preference\)\{/);
+  assert.match(css,/\.editorialFrame:hover \.editorialImage\{transform:scale\(1\.035\)/);
+  assert.match(css,/\.productPerspective:hover \.productFrame\{animation:product-hover-zoom 2s ease-in-out 1/);
+  assert.match(css,/@keyframes product-hover-zoom\{0%,100%\{scale:1\}42%,58%\{scale:1\.018\}/);
+  assert.match(css,/transform:rotateX\(var\(--tilt-x\)\) rotateY\(var\(--tilt-y\)\)/);
+  assert.match(visual,/onPointerMove=\{tilt\}/);
+  assert.match(css,/\.editorialImage,\.productPerspective:hover \.productFrame\{transition:none;animation:none;scale:1;transform:none/);
+});
+
+test('editorial spacing expands the text stack without shifting the portrait or changing alignment',()=>{
+  const css=readFileSync(new URL('../src/app/landing.module.css',import.meta.url),'utf8');
+  assert.match(css,/@media\(min-width:1040px\)\{\s*\.features \.editorialIntro\{margin-bottom:clamp\(28px,2\.6vw,34px\)\}/);
+  assert.match(css,/padding-block:clamp\(24px,calc\(4vw - 18px\),32px\)/);
+  assert.match(css,/\.editorialLayout \.capabilities\{margin-top:6px\}/);
+  assert.match(css,/\.editorialLayout \.capabilities>div\{padding:24px 0\}/);
+  assert.match(css,/\.features \.editorialIntro\{[^}]*text-align:left/);
+  assert.match(css,/\.editorialFrame\{overflow:hidden;aspect-ratio:2\/3/);
+  assert.match(css,/\.editorialFrame\{aspect-ratio:4\/5\}/);
+});
+
+test('phone-only editorial spacing, centered icons and workflow line break preserve approved desktop rules',()=>{
+  const page=readFileSync(new URL('../src/app/page.tsx',import.meta.url),'utf8');
+  const css=readFileSync(new URL('../src/app/landing.module.css',import.meta.url),'utf8');
+  assert.match(page,/From something on your mind to<br className=\{styles\.workflowMobileBreak\}\/> something you&apos;ve finished\./);
+  assert.match(css,/\.workflowMobileBreak\{display:none\}/);
+  assert.match(css,/@media\(max-width:560px\)\{\s*\.workflowMobileBreak\{display:inline\}\s*\.features\{padding-bottom:28px\}\s*\.editorialLayout\{row-gap:50px\}\s*\.editorialLayout \.capabilities\{margin-top:0\}\s*\.editorialLayout \.capabilities svg\{width:24px;height:24px;align-self:center;justify-self:center;margin:0\}/);
+  assert.match(css,/\.editorialLayout \.capabilities svg\{grid-row:1\/3;margin:2px 0 0\}/);
+});
+
+
+test('compact phone workflow cards retain badges, icons, selection and desktop sizing',()=>{
+  const css=readFileSync(new URL('../src/app/landing.module.css',import.meta.url),'utf8');
+  const workflow=readFileSync(new URL('../src/components/landing-workflow.tsx',import.meta.url),'utf8');
+  assert.match(css,/@media\(max-width:560px\)\{\s*\.workflowMobileBreak\{display:inline\}[\s\S]*?\.stageButton\{padding:15px 8px 14px;gap:7px;min-height:44px\}\s*\.stageTitle\{font-size:1\.06rem\}\s*\.stageDescription\{font-size:\.82rem\}\s*\}/);
+  assert.match(css,/\.stageButton\{display:flex;align-items:center;flex-direction:column;gap:10px;padding:25px 17px 22px/);
+  assert.match(css,/\.stageTitle,\.capabilities h3\{[^}]*font-size:1\.25rem/);
+  assert.match(css,/\.stageDescription,\.capabilities p\{[^}]*font-size:\.94rem/);
+  assert.match(workflow,/styles\.stageName/);
+  assert.match(workflow,/styles\.stageIcon/);
+  assert.match(workflow,/aria-pressed=/);
 });

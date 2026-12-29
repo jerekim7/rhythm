@@ -121,7 +121,7 @@
 .faqList details[open] summary svg{transform:rotate(45deg)}
 .faqList details p{padding:0 20px 18px;margin:0;color:var(--muted);line-height:1.7;font-size:.91rem}
 .page [data-landing-reveal][data-reveal="pending"]{opacity:0;translate:0 18px}
-.page [data-landing-reveal][data-reveal="shown"]{animation:landing-item-in .55s cubic-bezier(.2,.7,.2,1) var(--reveal-delay,0ms) backwards}
+.page [data-landing-reveal][data-reveal="shown"]{animation:landing-item-in var(--reveal-duration,.55s) cubic-bezier(.2,.7,.2,1) var(--reveal-delay,0ms) backwards}
 @keyframes landing-item-in{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}
 .page [data-landing-reveal]:focus-within{opacity:1!important;translate:none!important;animation:none!important}
 /* Stagger siblings that enter together, but never gate later rows on earlier rows. */
@@ -165,4 +165,62 @@
   .page [data-landing-reveal][data-reveal]{opacity:1;translate:none;animation:none;transition:none}
   .productFrame,.productImage,.example p,.stageButton,.nav a,.capabilities>div,.faqList summary svg,.productControls button{transition:none;animation:none;transform:none}
   .capabilities>div:hover{transform:none}
+}
+
+/* Editorial features — share the landing grid, with a modest internal inset. */
+.editorialLayout{
+  display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);
+  grid-template-areas:". photo" "intro photo" "features photo" ". photo";
+  grid-template-rows:1fr auto auto 1fr;column-gap:clamp(32px,6vw,80px);row-gap:0;
+  max-width:1080px;margin-inline:auto;padding-inline:clamp(0px,1.2vw,16px)
+}
+.features .editorialIntro{grid-area:intro;align-self:end;max-width:100%;margin:0 0 24px;text-align:left}
+.editorialIntro h2{text-wrap:balance}
+.workflowMobileBreak{display:none}
+.editorialIntro p{text-wrap:pretty;max-width:480px}
+.editorialPhoto{grid-area:photo;align-self:center;min-width:0;--reveal-duration:.95s}
+.editorialFrame{overflow:hidden;aspect-ratio:2/3;border-radius:16px;background:var(--surface)}
+.editorialImage{display:block;width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .85s cubic-bezier(.2,.7,.2,1)}
+.editorialLayout .capabilities{grid-area:features;align-self:start;display:grid;grid-template-columns:1fr;gap:0;margin:0;padding:0;border:0}
+.editorialLayout .capabilities>div{
+  display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:15px;align-items:start;
+  border:0;border-top:1px solid var(--border);border-radius:0;background:transparent;padding:20px 0;
+  transition:none;box-shadow:none
+}
+.editorialLayout .capabilities>div:hover{transform:none;box-shadow:none;border-color:var(--border)}
+.editorialLayout .capabilities svg{grid-row:1/3;margin:2px 0 0}
+.editorialLayout .capabilities h3{grid-column:2;margin:0 0 5px}
+.editorialLayout .capabilities p{grid-column:2}
+/* Use the extra portrait height on wider desktops without changing image geometry.
+   The same grid centers the taller text stack, so its heading sits slightly higher. */
+@media(min-width:1040px){
+  .features .editorialIntro{margin-bottom:clamp(28px,2.6vw,34px)}
+  .editorialLayout .capabilities>div{padding-block:clamp(24px,calc(4vw - 18px),32px)}
+}
+@media(max-width:860px){
+  .editorialLayout{grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "photo" "features";grid-template-rows:auto;row-gap:26px;max-width:540px;padding-inline:0}
+  .features .editorialIntro{margin:0}
+  .editorialFrame{aspect-ratio:4/5}
+  .editorialLayout .capabilities{margin-top:6px}
+  .editorialLayout .capabilities>div{padding:24px 0}
+}
+/* Phone-only polish: balance the portrait gaps without moving the approved feature stack. */
+@media(max-width:560px){
+  .workflowMobileBreak{display:inline}
+  .features{padding-bottom:28px}
+  .editorialLayout{row-gap:50px}
+  .editorialLayout .capabilities{margin-top:0}
+  .editorialLayout .capabilities svg{width:24px;height:24px;align-self:center;justify-self:center;margin:0}
+  .stageButton{padding:15px 8px 14px;gap:7px;min-height:44px}
+  .stageTitle{font-size:1.06rem}
+  .stageDescription{font-size:.82rem}
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .editorialFrame:hover .editorialImage{transform:scale(1.035)}
+  /* Individual scale leaves the frame's pointer-driven rotateX/Y intact. */
+  .productPerspective:hover .productFrame{animation:product-hover-zoom 2s ease-in-out 1}
+}
+@keyframes product-hover-zoom{0%,100%{scale:1}42%,58%{scale:1.018}}
+@media(prefers-reduced-motion:reduce){
+  .editorialImage,.productPerspective:hover .productFrame{transition:none;animation:none;scale:1;transform:none}
 }

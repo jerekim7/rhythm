@@ -124,3 +124,7 @@ Founder accepted all five B.1 checks. Subsequent founder-requested changes: the 
 ### Home Screen identity (founder decision, 2026-12-29)
 
 The curved forward arrow itself is the mark. The rounded outline is an optional presentation treatment for the existing in-product lockup, not part of the arrow. Use a borderless, enlarged Muted Gold (#B09B79) arrow on Deep Ink (#101727) for installation artwork; Deep Ink matches Rhythm's dark landing canvas and distinguishes the application icon from the original STC-inspired Midnight Navy (#1C2751). Preserve the previously approved tab favicon and website/workspace lockups; do not recolor the rest of the interface under this decision. The manifest theme is also Deep Ink, with Warm Ivory splash background retained. The platform may apply its own icon mask, dark/tinted appearance or caching; source colors are not a guarantee of OS-rendered pixels.
+
+### Editorial art direction — approved 29 December 2026
+
+Rhythm is a digital extension of someone's personal workspace. Use warm, moody, authentic photography to make the product relatable rather than to imply that specific equipment is necessary. The founder approved the portrait workspace photograph and integration into the existing Features section (Approach B), superseding the earlier proposal for a separate lifestyle section. Keep the interactive product screenshots as functional evidence. Preserve the public hero copy, palette, brand mark, FAQ and CTA hierarchy. No change to the photography's original grading or to the functional design tokens.
