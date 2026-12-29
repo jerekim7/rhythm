@@ -153,3 +153,37 @@ test('footer displays the requested copyright notice centred on desktop and mobi
   assert.match(css,/\.footerInner\{display:grid;grid-template-columns:minmax\(0,1fr\) auto minmax\(0,1fr\)/);
   assert.match(css,/\.footerInner \.copyright\{grid-column:1\/-1;grid-row:2;justify-self:center/);
 });
+
+test('preview selectors have neutral selection and preserve focus while primary CTA retains gold treatment',()=>{
+  const css=readFileSync(new URL('../src/app/landing.module.css',import.meta.url),'utf8');
+  assert.match(css,/\.productControls button\[aria-pressed="true"\]\{color:var\(--text\);border-color:var\(--border\);background:var\(--surface\)/);
+  assert.match(css,/\.productControls button:hover\{color:var\(--text\);background:var\(--panel\)/);
+  assert.match(css,/\.productControls button:focus-visible/);
+  assert.match(css,/\.hero \.cta\{[^}]*min-height:52px/);
+});
+
+test('workspace shares the fixed centred mark with the landing page',()=>{
+  const workspace=readFileSync(new URL('../src/components/workspace.tsx',import.meta.url),'utf8');
+  const css=readFileSync(new URL('../src/app/globals.css',import.meta.url),'utf8');
+  assert.match(workspace,/<RhythmMark\/>/);
+  assert.doesNotMatch(workspace,/↝/);
+  assert.match(css,/\.brand-mark\{height:39px;width:39px;flex:none;line-height:1;letter-spacing:normal;display:grid;place-items:center/);
+  assert.match(css,/\.brand-mark svg\{display:block;flex:none;width:22px;height:auto/);
+});
+
+test('landing discovery metadata identifies the product and creator without indexing the workspace or preview',()=>{
+  const page=readFileSync(new URL('../src/app/page.tsx',import.meta.url),'utf8');
+  const root=readFileSync(new URL('../src/app/layout.tsx',import.meta.url),'utf8');
+  const workspace=readFileSync(new URL('../src/app/app/page.tsx',import.meta.url),'utf8');
+  const robots=readFileSync(new URL('../src/app/robots.ts',import.meta.url),'utf8');
+  assert.match(page,/Rhythm — Personal Kanban Board \| Work in rhythm/);
+  assert.match(page,/creatorName="Jeremy Kimingiri"/);
+  assert.match(page,/application\/ld\+json/);
+  for(const type of ['WebSite','WebApplication','Person'])assert.ok(page.includes('"@type":"'+type+'"'));
+  assert.match(page,/twitter:\{card:"summary_large_image"/);
+  assert.match(page,/Rhythm is an independent personal project, not an STC product/);
+  assert.doesNotMatch(page,/keywords:/);
+  assert.match(root,/VERCEL_ENV==="production"\?\{index:true,follow:true\}:\{index:false,follow:false\}/);
+  assert.match(workspace,/robots:\{index:false,follow:false\}/);
+  assert.match(robots,/userAgent:"\*",allow:"\/"/);
+});
