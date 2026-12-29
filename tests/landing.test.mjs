@@ -219,3 +219,14 @@ test('editorial and hero hover zoom preserve the tilt and respect motion prefere
   assert.match(visual,/onPointerMove=\{tilt\}/);
   assert.match(css,/\.editorialImage,\.productPerspective:hover \.productFrame\{transition:none;animation:none;scale:1;transform:none/);
 });
+
+test('editorial spacing expands the text stack without shifting the portrait or changing alignment',()=>{
+  const css=readFileSync(new URL('../src/app/landing.module.css',import.meta.url),'utf8');
+  assert.match(css,/@media\(min-width:1040px\)\{\s*\.features \.editorialIntro\{margin-bottom:clamp\(28px,2\.6vw,34px\)\}/);
+  assert.match(css,/padding-block:clamp\(24px,calc\(4vw - 18px\),32px\)/);
+  assert.match(css,/\.editorialLayout \.capabilities\{margin-top:6px\}/);
+  assert.match(css,/\.editorialLayout \.capabilities>div\{padding:24px 0\}/);
+  assert.match(css,/\.features \.editorialIntro\{[^}]*text-align:left/);
+  assert.match(css,/\.editorialFrame\{overflow:hidden;aspect-ratio:2\/3/);
+  assert.match(css,/\.editorialFrame\{aspect-ratio:4\/5\}/);
+});
