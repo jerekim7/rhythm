@@ -178,6 +178,9 @@ test('landing discovery metadata identifies the product and creator without inde
   const robots=readFileSync(new URL('../src/app/robots.ts',import.meta.url),'utf8');
   assert.match(page,/Rhythm — Personal Kanban Board \| Work in rhythm/);
   assert.match(page,/creatorName="Jeremy Kimingiri"/);
+  assert.match(page,/const searchDescription="Rhythm is a personal Kanban board\. Organize your projects and tasks, manage work in progress and sync across devices\."/);
+  assert.doesNotMatch(page,/const searchDescription="[^"]*Jeremy Kimingiri/);
+  assert.match(page,/STC Learn, STC Hub and STC-Chama/);
   assert.match(page,/application\/ld\+json/);
   for(const type of ['WebSite','WebApplication','Person'])assert.ok(page.includes('"@type":"'+type+'"'));
   assert.match(page,/twitter:\{card:"summary_large_image"/);
