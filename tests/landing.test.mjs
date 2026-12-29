@@ -103,8 +103,8 @@ test('mobile hero preserves the approved copy, centred layout and responsive hie
   assert.match(css,/\.hero\{text-align:center/);
   assert.match(css,/\.positioning\{font-size:1rem;line-height:1\.45;max-width:100%/);
   assert.match(css,/\.intro\{font-size:\.94rem;line-height:1\.5;max-width:100%/);
-  assert.match(page,/Find a sustainable rhythm across your commitments\./);
-  assert.match(page,/Your personal Kanban board for projects and tasks\./);
+  assert.match(page,/className=\{styles\.mobileCopy\}>Find a sustainable rhythm across<br\/>your commitments\.<\/span>/);
+  assert.match(page,/className=\{styles\.mobileCopy\}>Your personal Kanban board\.<\/span>/);
   assert.match(css,/\.mobileCopy\{display:none\}/);
   assert.match(css,/\.desktopCopy\{display:none\}\.mobileCopy\{display:inline\}/);
 });
