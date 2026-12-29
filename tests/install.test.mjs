@@ -10,7 +10,7 @@ test('manifest launches workspace on the current origin, with stable identity an
   assert.equal(manifest.id,'/app');
   assert.equal(manifest.scope,'/');
   assert.equal(manifest.display,'standalone');
-  assert.equal(manifest.theme_color,'#1C2751');
+  assert.equal(manifest.theme_color,'#101727');
   assert.equal(manifest.background_color,'#F5F3EE');
 });
 test('all declared PNG icons exist with the correct actual dimensions and separate maskable purpose',()=>{
@@ -36,7 +36,7 @@ test('install assets preserve the approved mark and palette',()=>{
   for(const path of ['src/app/icon.svg','public/icons/rhythm-maskable.svg']){
     const svg=read(path).toString();
     assert.ok(svg.includes(mark));
-    assert.match(svg,/#1C2751/);
+    assert.match(svg,path==='src/app/icon.svg'?/#1C2751/:/#101727/);
     assert.match(svg,/#B09B79/);
   }
 });
@@ -56,5 +56,8 @@ test('Home Screen master contains only the full-bleed background and larger bord
   assert.equal((svg.match(/<rect\b/g)||[]).length,1);
   assert.match(svg,/translate\(58 124\) scale\(16\.5\)/);
   assert.doesNotMatch(svg,/stroke-opacity|\brx=/);
+  assert.match(svg,/<rect width="512" height="512" fill="#101727"\/>/);
+  assert.match(svg,/stroke="#B09B79"/);
+  assert.match(read('src/app/globals.css').toString(),/html\.dark\{--paper:#101727/);
   assert.deepEqual(read('public/icons/rhythm-512.png'),read('public/icons/rhythm-maskable-512.png'));
 });

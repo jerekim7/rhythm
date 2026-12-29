@@ -1,6 +1,6 @@
 # Rhythm — Brand identity and philosophy
 
-**Version:** 1.0 · 24 December 2026  
+**Version:** 1.1 · 29 December 2026  
 **Status:** Founder-approved name, philosophy, existing visual identity and domain selection. The founder reports successful custom-domain and authentication testing on laptop and phone, 24 December 2026. Distinctiveness/legal clearance and wider public-launch gates remain pending.
 
 This is the source of truth for brand decisions. [DESIGN.md](DESIGN.md) governs visual implementation and [EXPERIENCE-V0.2.md](EXPERIENCE-V0.2.md) governs the current workspace experience.
@@ -71,11 +71,11 @@ Preserve the accepted existing brand lockup: a curved forward arrow (↝) within
 
 | Color | Hex | Role |
 | --- | --- | --- |
-| Midnight Navy | #1C2751 | Primary identity and anchoring contrast |
+| Midnight Navy | #1C2751 | Legacy brand navy; workspace sidebar, primary controls and existing light-theme text |
 | Muted Gold | #B09B79 | Warm accent; wordmark period and mark |
 | Pure White | #FFFFFF | Clean light surface / inverse brand foreground |
 | Warm Ivory | #F5F3EE | Softer light canvas |
-| Deep Ink | #101727 | Dark canvas |
+| Deep Ink | #101727 | Dark canvas and signature Home Screen icon background |
 | Sage | #819E91 | Completion and supporting accent |
 | Slate Blue | #6688B6 | Active work and supporting accent |
 
@@ -119,3 +119,8 @@ Brand revisions should be versioned in this file and reviewed with the owner, wi
 ### Final landing polish (2026-12-29)
 
 Founder accepted all five B.1 checks. Subsequent founder-requested changes: the hero accent's finite colour cycle is now 9 seconds (supersedes the earlier under-five-second timing), with no positional movement and static gold for reduced motion. Reveal cards and FAQ rows individually as they enter the viewport, with restrained stagger for simultaneous entries; preserve immediate keyboard access. The footer uses the centred visual notice © 2026 Rhythm, fixed to the first publication year, without changing the existing repository licence or making new legal ownership claims.
+
+
+### Home Screen identity (founder decision, 2026-12-29)
+
+The curved forward arrow itself is the mark. The rounded outline is an optional presentation treatment for the existing in-product lockup, not part of the arrow. Use a borderless, enlarged Muted Gold (#B09B79) arrow on Deep Ink (#101727) for installation artwork; Deep Ink matches Rhythm's dark landing canvas and distinguishes the application icon from the original STC-inspired Midnight Navy (#1C2751). Preserve the previously approved tab favicon and website/workspace lockups; do not recolor the rest of the interface under this decision. The manifest theme is also Deep Ink, with Warm Ivory splash background retained. The platform may apply its own icon mask, dark/tinted appearance or caching; source colors are not a guarantee of OS-rendered pixels.
