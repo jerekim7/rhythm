@@ -236,6 +236,19 @@ test('phone-only editorial spacing, centered icons and workflow line break prese
   const css=readFileSync(new URL('../src/app/landing.module.css',import.meta.url),'utf8');
   assert.match(page,/From something on your mind to<br className=\{styles\.workflowMobileBreak\}\/> something you&apos;ve finished\./);
   assert.match(css,/\.workflowMobileBreak\{display:none\}/);
-  assert.match(css,/@media\(max-width:560px\)\{\s*\.workflowMobileBreak\{display:inline\}\s*\.features\{padding-bottom:28px\}\s*\.editorialLayout \.capabilities\{margin-top:48px\}\s*\.editorialLayout \.capabilities svg\{width:24px;height:24px;align-self:center;justify-self:center;margin:0\}/);
+  assert.match(css,/@media\(max-width:560px\)\{\s*\.workflowMobileBreak\{display:inline\}\s*\.features\{padding-bottom:28px\}\s*\.editorialLayout\{row-gap:50px\}\s*\.editorialLayout \.capabilities\{margin-top:0\}\s*\.editorialLayout \.capabilities svg\{width:24px;height:24px;align-self:center;justify-self:center;margin:0\}/);
   assert.match(css,/\.editorialLayout \.capabilities svg\{grid-row:1\/3;margin:2px 0 0\}/);
+});
+
+
+test('compact phone workflow cards retain badges, icons, selection and desktop sizing',()=>{
+  const css=readFileSync(new URL('../src/app/landing.module.css',import.meta.url),'utf8');
+  const workflow=readFileSync(new URL('../src/components/landing-workflow.tsx',import.meta.url),'utf8');
+  assert.match(css,/@media\(max-width:560px\)\{\s*\.workflowMobileBreak\{display:inline\}[\s\S]*?\.stageButton\{padding:15px 8px 14px;gap:7px;min-height:44px\}\s*\.stageTitle\{font-size:1\.06rem\}\s*\.stageDescription\{font-size:\.82rem\}\s*\}/);
+  assert.match(css,/\.stageButton\{display:flex;align-items:center;flex-direction:column;gap:10px;padding:25px 17px 22px/);
+  assert.match(css,/\.stageTitle,\.capabilities h3\{[^}]*font-size:1\.25rem/);
+  assert.match(css,/\.stageDescription,\.capabilities p\{[^}]*font-size:\.94rem/);
+  assert.match(workflow,/styles\.stageName/);
+  assert.match(workflow,/styles\.stageIcon/);
+  assert.match(workflow,/aria-pressed=/);
 });

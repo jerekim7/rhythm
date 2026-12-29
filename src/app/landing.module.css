@@ -204,12 +204,16 @@
   .editorialLayout .capabilities{margin-top:6px}
   .editorialLayout .capabilities>div{padding:24px 0}
 }
-/* Phone-only polish: move the approved feature stack into the unused space below. */
+/* Phone-only polish: balance the portrait gaps without moving the approved feature stack. */
 @media(max-width:560px){
   .workflowMobileBreak{display:inline}
   .features{padding-bottom:28px}
-  .editorialLayout .capabilities{margin-top:48px}
+  .editorialLayout{row-gap:50px}
+  .editorialLayout .capabilities{margin-top:0}
   .editorialLayout .capabilities svg{width:24px;height:24px;align-self:center;justify-self:center;margin:0}
+  .stageButton{padding:15px 8px 14px;gap:7px;min-height:44px}
+  .stageTitle{font-size:1.06rem}
+  .stageDescription{font-size:.82rem}
 }
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
   .editorialFrame:hover .editorialImage{transform:scale(1.035)}
