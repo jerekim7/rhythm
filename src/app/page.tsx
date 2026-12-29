@@ -11,14 +11,35 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import styles from "./landing.module.css";
 
+const siteUrl="https://workinrhythm.online/";
+const creatorName="Jeremy Kimingiri";
+const creatorUrl="https://www.linkedin.com/in/jeremy-kimingiri-5b8649290/";
+const searchTitle="Rhythm — Personal Kanban Board | Work in rhythm";
+const searchDescription="Rhythm is a personal Kanban board by Jeremy Kimingiri. Organize your projects and tasks, manage work in progress and sync across devices.";
+const shareImage={url:"/workspace/board.png",width:1918,height:828,alt:"Rhythm personal Kanban board showing Backlog, Ready, In progress and Done with example projects and tasks."};
+
 export const metadata:Metadata={
-  title:"Rhythm — Work in rhythm",
-  description:"A personal workspace for finding a sustainable rhythm across your commitments. Organize projects, manage your capacity and finish what you start with a personal Kanban board.",
+  title:searchTitle,
+  description:searchDescription,
+  applicationName:"Rhythm",
+  authors:[{name:creatorName,url:creatorUrl}],
+  creator:creatorName,
   alternates:{canonical:"/"},
-  openGraph:{title:"Rhythm — Work in rhythm",description:"A personal workspace for finding a sustainable rhythm across your commitments.",url:"https://workinrhythm.online/",siteName:"Rhythm",type:"website"},
+  openGraph:{title:searchTitle,description:searchDescription,url:siteUrl,siteName:"Rhythm",type:"website",images:[shareImage]},
+  twitter:{card:"summary_large_image",title:searchTitle,description:searchDescription,images:[shareImage]},
+};
+
+const structuredData={
+  "@context":"https://schema.org",
+  "@graph":[
+    {"@type":"WebSite","@id":siteUrl+"#website",url:siteUrl,name:"Rhythm",alternateName:"Work in rhythm"},
+    {"@type":"WebApplication","@id":siteUrl+"#rhythm",name:"Rhythm",alternateName:"Work in rhythm",url:siteUrl,description:searchDescription,applicationCategory:"ProductivityApplication",operatingSystem:"Web browser",creator:{"@id":siteUrl+"#creator"},isPartOf:{"@id":siteUrl+"#website"}},
+    {"@type":"Person","@id":siteUrl+"#creator",name:creatorName,sameAs:[creatorUrl]}
+  ]
 };
 const faqs=[
   {question:"Who is Rhythm for?",answer:"Anyone managing several commitments on their own — students, professionals, creators, or people who want a clearer view of everyday tasks."},
+  {question:"Who created Rhythm?",answer:"Jeremy Kimingiri created Rhythm to manage his own commitments, including his work on STC projects such as STC Learn and STC-Chama. Rhythm is an independent personal project, not an STC product."},
   {question:"Can anyone sign in?",answer:"Rhythm is currently in testing with approved accounts. Wider access has not been opened yet."},
   {question:"Is Rhythm a paid product?",answer:"Pricing has not been announced. There is no payment flow in the current testing release."},
   {question:"Can I work on my phone and laptop?",answer:"Yes. Sign in with the same approved Google account on each device to access your workspace. Rhythm currently needs a connection to save and sync changes."},
@@ -29,6 +50,7 @@ function Brand(){return <Link href="/" className={`${styles.brandLink} brand`} a
 function WorkspaceLink({className=""}:{className?:string}){return <Link className={`${styles.cta} ${className}`} href="/app" prefetch={false}>Open workspace <ArrowRight size={16} aria-hidden="true"/></Link>}
 export default function Home(){
   return <div className={styles.page}>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(structuredData).replace(/</g,"\\u003c")}}/>
     <LegacyAuthReturn/>
     <header className={styles.header}>
       <div className={styles.headerInner}><Brand/><LandingNav hasPreview={screenshots.length>0}/><div className={styles.headerActions}><LandingTheme/><WorkspaceLink className={styles.headerCta}/></div></div>
