@@ -190,3 +190,32 @@ test('landing discovery metadata identifies the product and creator without inde
   assert.match(workspace,/robots:\{index:false,follow:false\}/);
   assert.match(robots,/userAgent:"\*",allow:"\/"/);
 });
+
+test('editorial features use the approved local portrait, accessible text and responsive reading order',()=>{
+  const page=readFileSync(new URL('../src/app/page.tsx',import.meta.url),'utf8');
+  const css=readFileSync(new URL('../src/app/landing.module.css',import.meta.url),'utf8');
+  const photo=readFileSync(new URL('../public/editorial/workspace.webp',import.meta.url));
+  assert.equal(photo.toString('ascii',0,4),'RIFF');
+  assert.equal(photo.toString('ascii',8,12),'WEBP');
+  assert.ok(photo.length<200_000);
+  assert.match(page,/src="\/editorial\/workspace\.webp" width=\{1365\} height=\{2047\} alt="[^"]+" sizes="[^"]+" loading="lazy"/);
+  assert.match(page,/className=\{styles\.editorialPhoto\}/);
+  assert.ok(page.indexOf('id="features-title"')<page.indexOf('src="/editorial/workspace.webp"'));
+  assert.ok(page.indexOf('src="/editorial/workspace.webp"')<page.indexOf('className={styles.capabilities}'));
+  assert.match(css,/grid-template-areas:"\. photo" "intro photo" "features photo" "\. photo"/);
+  assert.match(css,/grid-template-areas:"intro" "photo" "features"/);
+  assert.match(css,/max-width:1080px;margin-inline:auto/);
+  assert.match(css,/--reveal-duration:\.95s/);
+});
+
+test('editorial and hero hover zoom preserve the tilt and respect motion preferences',()=>{
+  const css=readFileSync(new URL('../src/app/landing.module.css',import.meta.url),'utf8');
+  const visual=readFileSync(new URL('../src/components/product-visual.tsx',import.meta.url),'utf8');
+  assert.match(css,/@media\(hover:hover\) and \(pointer:fine\) and \(prefers-reduced-motion:no-preference\)\{/);
+  assert.match(css,/\.editorialFrame:hover \.editorialImage\{transform:scale\(1\.035\)/);
+  assert.match(css,/\.productPerspective:hover \.productFrame\{animation:product-hover-zoom 2s ease-in-out 1/);
+  assert.match(css,/@keyframes product-hover-zoom\{0%,100%\{scale:1\}42%,58%\{scale:1\.018\}/);
+  assert.match(css,/transform:rotateX\(var\(--tilt-x\)\) rotateY\(var\(--tilt-y\)\)/);
+  assert.match(visual,/onPointerMove=\{tilt\}/);
+  assert.match(css,/\.editorialImage,\.productPerspective:hover \.productFrame\{transition:none;animation:none;scale:1;transform:none/);
+});
