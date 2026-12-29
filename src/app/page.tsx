@@ -15,7 +15,7 @@ const siteUrl="https://workinrhythm.online/";
 const creatorName="Jeremy Kimingiri";
 const creatorUrl="https://www.linkedin.com/in/jeremy-kimingiri-5b8649290/";
 const searchTitle="Rhythm — Personal Kanban Board | Work in rhythm";
-const searchDescription="Rhythm is a personal Kanban board by Jeremy Kimingiri. Organize your projects and tasks, manage work in progress and sync across devices.";
+const searchDescription="Rhythm is a personal Kanban board. Organize your projects and tasks, manage work in progress and sync across devices.";
 const shareImage={url:"/workspace/board.png",width:1918,height:828,alt:"Rhythm personal Kanban board showing Backlog, Ready, In progress and Done with example projects and tasks."};
 
 export const metadata:Metadata={
@@ -39,7 +39,7 @@ const structuredData={
 };
 const faqs=[
   {question:"Who is Rhythm for?",answer:"Anyone managing several commitments on their own — students, professionals, creators, or people who want a clearer view of everyday tasks."},
-  {question:"Who created Rhythm?",answer:"Jeremy Kimingiri created Rhythm to manage his own commitments, including his work on STC projects such as STC Learn and STC-Chama. Rhythm is an independent personal project, not an STC product."},
+  {question:"Who created Rhythm?",answer:"Jeremy Kimingiri created Rhythm to manage his own commitments, including his work on STC projects such as STC Learn, STC Hub and STC-Chama. Rhythm is an independent personal project, not an STC product."},
   {question:"Can anyone sign in?",answer:"Rhythm is currently in testing with approved accounts. Wider access has not been opened yet."},
   {question:"Is Rhythm a paid product?",answer:"Pricing has not been announced. There is no payment flow in the current testing release."},
   {question:"Can I work on my phone and laptop?",answer:"Yes. Sign in with the same approved Google account on each device to access your workspace. Rhythm currently needs a connection to save and sync changes."},
