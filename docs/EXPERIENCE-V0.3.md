@@ -274,9 +274,11 @@ Local validation: 30/30 tests passed; typecheck and production build passed; lin
 
 ### Post-release visual hierarchy and discovery refinement (29 Dec 2026)
 
-Owner-approved feature branch; merge awaits separate founder preview acceptance. Preserve the approved Home Screen icon, primary hero CTA, product images, layout and access restrictions.
+Owner-approved feature branch; founder reports all five preview acceptance checks passed and explicitly approves merging to production after the final metadata refinement. Preserve the approved Home Screen icon, primary hero CTA, product images, layout and access restrictions.
 
 - Preview Overview/Board controls are subordinate to Open workspace: inactive transparent; selected neutral surface, subtle semantic border, stronger label; retain 44px targets, keyboard focus, pressed state and theme support. No gold outline or glow for preview tabs.
 - Workspace sidebar and sign-in share the landing page's fixed SVG mark, with non-shrinking square and centered 22px vector. Preserve the existing wordmark and sidebar size; verify mobile drawer, desktop and sign-in.
 - Search: production landing only, with its canonical URL, existing production-only index/sitemap policy, descriptive title and snippet, author/creator, Open Graph and Twitter sharing using the previously approved synthetic board screenshot, and WebSite/WebApplication/Person JSON-LD. No ratings or pricing claims. Public FAQ attributes the creator and explains the STC project context without claiming STC ownership. No meta-keyword stuffing. The existing robots.txt permits crawler access to the public page, including search crawlers; preview and workspace retain noindex. No change to registration, account data, provider settings or model-training crawler policy.
 - Acceptance: check visual hierarchy in both themes and view states, keyboard focus, mobile centered arrow, desktop/logo regression, metadata, canonical/robots/sitemap scope, public attribution accuracy and Google/social/AI discovery eligibility. Indexing is not guaranteed; the owner decides when to submit the production URL to Search Console.
+
+- Final founder refinement: keep the search/social description product-first, without the creator's name; retain accurate author and Person JSON-LD attribution and include STC Hub alongside STC Learn and STC-Chama in the existing context. Kimseven Designs is a planned future portfolio identity, not an established entity to publish or attribute yet. The approved release remains restricted testing; no public registration changes.
