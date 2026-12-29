@@ -128,3 +128,15 @@ html.dark{--guide-divider:color-mix(in srgb,var(--muted) 24%,transparent)}
 .landing-shot img{display:block;width:100%;height:auto}
 .landing-shot-dark{display:none}html.dark .landing-shot-dark{display:block}html.dark .landing-shot-light{display:none}
 @media(max-width:560px){.landing-product{border-radius:10px}}
+
+/* Settings-only installation guidance; native disclosure keeps keyboard and touch access. */
+.install-help{margin-top:18px;border:1px solid var(--border);border-radius:11px;overflow:hidden}
+.install-help summary{display:flex;align-items:center;gap:10px;min-height:48px;padding:11px 12px;cursor:pointer;font-weight:700;list-style:none}
+.install-help summary::-webkit-details-marker{display:none}
+.install-help summary:focus-visible{outline:2px solid var(--gold);outline-offset:-3px}
+.install-help summary span{flex:1}
+.install-help[open] .install-chevron{transform:rotate(180deg)}
+.install-help-body{border-top:1px solid var(--border);padding:0 14px 12px;font-size:14px;line-height:1.6}
+.install-help-body h3{font-size:14px;margin:14px 0 3px;font-weight:700}
+.install-help-body ol{list-style:decimal;padding-inline-start:22px;margin:4px 0 10px}
+.install-help-body p{margin:10px 0}

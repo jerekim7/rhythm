@@ -2,7 +2,7 @@
 
 **Version:** 1.0  
 **Decision date:** 2026-12-24  
-**Status:** Founder-approved product decisions. Increment A accepted on preview (founder-reported); Increment B landing structure implemented on feature/v0.3-discovery-access. Founder-approved authentic screenshots integrated; preview review and production promotion remain pending.  
+**Status:** Founder-approved product decisions. Increment A accepted on preview (founder-reported); Increment B accepted on preview (founder-reported); Increment C implementation on feature/v0.3-discovery-access, real-device checks pending. Production promotion remains pending.  
 **Release:** v0.3 Discovery & Access (personal alpha)  
 **Scope:** Public introduction, workspace access, branded Home Screen installation, and the necessary routing/authentication/metadata changes.
 
@@ -247,3 +247,11 @@ Local validation: 30/30 tests passed; typecheck and production build passed; lin
 - Section headings and individual workflow stage list items, feature cards and FAQ details now observe their own viewport entry. Example panel and workflow hint also reveal independently. Desktop cards use 80ms steps (max 240ms), FAQ rows stagger up to 160ms; below-the-fold items reveal on entry, not merely on entering the parent section. No changes to semantic FAQ details/summary, list or interactive state. Focus reveals immediately; CSS animation uses individual translate so card hover transform remains intact. Reduced-motion/no-JS paths remain visible.
 - Footer: centred © 2026 Rhythm (first publication year as requested), mark/tagline left, founder LinkedIn right. On small screens copyright sits on its own centred row. No change to repository licence, ownership or visibility.
 - Local 34/34 automated tests, typecheck/build passed; lint 0 errors (existing PostCSS warning). No dependency, workspace, auth, DB or production changes. Final visual review on preview before moving to C. B.2 photography remains deferred.
+
+
+## 20. Increment C — app identity and Home Screen access (2026-12-29)
+
+- Founder reports satisfaction with the final landing page and approves proceeding from B to C. Keep A/B/C together on the existing preview branch; D validates the complete release before promotion to main. The founder's merge authorization is recorded, but the preview-first release gates remain in effect.
+- The linked manifest declares Rhythm, stable ID /app, start_url /app, root scope, standalone, navy theme and ivory launch background. Relative paths keep installations on their initiating origin. The master SVG uses the accepted curved forward arrow; regular icons retain its outline, and the separate full-bleed maskable icon keeps the arrow inside the safe region. Browser favicon, 180px Apple icon, 192px and 512px regular PNGs and 512px maskable PNG are delivered.
+- Workspace preferences contain a collapsed, keyboard-accessible Home Screen guide for Safari on iPhone and Chrome on Android. No automatic prompts, new dependencies, service workers, offline caching, notifications, or changes to OAuth/RLS/database. A browser shortcut may open in a normal tab; a standalone install may require a fresh sign-in.
+- Local validation: 38/38 tests, typecheck, production build, lint zero errors (existing PostCSS warning). Built root and /app HTML both link the manifest, favicon and Apple icon; generated asset dimensions checked. Real iPhone and Android install, launch, sign-in, relaunch and sync remain pending. No production change or public registration.
