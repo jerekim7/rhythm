@@ -1,7 +1,7 @@
 # Rhythm — Brand identity and philosophy
 
-**Version:** 1.0 · 24 December 2026  
-**Status:** Founder-approved name, philosophy, existing visual identity and domain selection. Domain activation, distinctiveness/legal clearance and wider public-launch gates remain pending.
+**Version:** 1.1 · 29 December 2026  
+**Status:** Founder-approved name, philosophy, existing visual identity and domain selection. The founder reports successful custom-domain and authentication testing on laptop and phone, 24 December 2026. Distinctiveness/legal clearance and wider public-launch gates remain pending.
 
 This is the source of truth for brand decisions. [DESIGN.md](DESIGN.md) governs visual implementation and [EXPERIENCE-V0.2.md](EXPERIENCE-V0.2.md) governs the current workspace experience.
 
@@ -14,7 +14,7 @@ This is the source of truth for brand decisions. [DESIGN.md](DESIGN.md) governs 
 | Brand philosophy | Work in rhythm. |
 | Positioning | A personal workspace for finding a sustainable rhythm across your commitments. |
 | Category | Personal Kanban and workflow management web app |
-| Digital home | workinrhythm.online (purchased by owner; activation pending) |
+| Digital home | workinrhythm.online (active; owner-reported domain/auth tests passed 2026-12-24) |
 | Existing production address | rhythm-sandy.vercel.app |
 | Repository | jerekim7/rhythm; independent, open-source project |
 | Personality | Calm, intentional, human, empowering |
@@ -71,11 +71,11 @@ Preserve the accepted existing brand lockup: a curved forward arrow (↝) within
 
 | Color | Hex | Role |
 | --- | --- | --- |
-| Midnight Navy | #1C2751 | Primary identity and anchoring contrast |
+| Midnight Navy | #1C2751 | Legacy brand navy; workspace sidebar, primary controls and existing light-theme text |
 | Muted Gold | #B09B79 | Warm accent; wordmark period and mark |
 | Pure White | #FFFFFF | Clean light surface / inverse brand foreground |
 | Warm Ivory | #F5F3EE | Softer light canvas |
-| Deep Ink | #101727 | Dark canvas |
+| Deep Ink | #101727 | Dark canvas and signature Home Screen icon background |
 | Sage | #819E91 | Completion and supporting accent |
 | Slate Blue | #6688B6 | Active work and supporting accent |
 
@@ -100,3 +100,27 @@ Before introducing a feature or copy change, ask:
 Keep the brand name, package, repository and wordmark unchanged during domain configuration. The hosted domain, Google/Supabase callback setup and future vanity auth domain are operational concerns; activate them only through verified configuration and authenticated testing. Domain ownership and a production deployment do not authorize public registration or waive security, accessibility and privacy gates.
 
 Brand revisions should be versioned in this file and reviewed with the owner, with links from the README and design specification. Public copy, visual assets and interface changes follow the established preview-first workflow.
+
+
+### Landing typography and editorial direction (founder decision)
+
+- Landing navigation uses Manrope in a medium/semibold weight; Inter remains the body and control family. The curved arrow is rendered as a centred vector rendition on the landing page for consistent browser alignment, retaining the rounded-square outline, gold accent, lowercase wordmark and period. Workspace and installation mark reuse follow review of this rendition.
+- Future editorial art direction: warm, human-centred minimalism, presenting Rhythm as a digital extension of an everyday workspace. Approved direction combines one dedicated lifestyle section with contextual product mockups, while retaining the authentic interactive screenshots and hero. Photography-only complementary tones: walnut (#705444), oat (#D8C6B0), stone (#E7E0D6), espresso (#392E29), muted sage (#8D9B88), warm linen (#F0E7DB). These are not functional UI tokens or replacements for the brand palette.
+- Use authentic real-world photography, not AI-generated lifestyle images. Look for natural light, real objects and believable workspaces; include varied everyday settings, not only idealized expensive desks. Record the photographer/source and verified website/commercial-use permissions, and confirm any required releases or depicted third-party rights. Pinterest is a discovery/moodboard resource, not permission to republish. Any contextual device mockup must use genuine approved product screenshots.
+- Motion should express rhythm, not demand attention: purposeful reveals and interaction feedback, no forced loaders/autoplay, preserve reduced-motion and performance. Editorial photography work (B.2) is deferred until after Increment C and D and the approved landing release; no photography assets or new sections are included in B.1.
+
+
+### B.1 hero motion and navigation controls
+
+- Founder accepted the centred vector mark on phone and desktop. For the public landing only, the hero's accent word may move gently through theme-aware gold, slate-blue and sage, settling on gold within five seconds. Static gold under reduced motion. Use explicit palette-derived colours rather than uncontrolled hue rotation.
+- Preserve full desktop positioning; mobile may use concise equivalent copy to keep the hierarchy readable. Inter remains the intentional face for buttons, pills and body text; Manrope for headings, wordmark and navigation. Icon-only theme and mobile menu controls have transparent surfaces and accessible focus/target sizes. Maintain a restrained, morph-like transition between existing theme symbols.
+
+
+### Final landing polish (2026-12-29)
+
+Founder accepted all five B.1 checks. Subsequent founder-requested changes: the hero accent's finite colour cycle is now 9 seconds (supersedes the earlier under-five-second timing), with no positional movement and static gold for reduced motion. Reveal cards and FAQ rows individually as they enter the viewport, with restrained stagger for simultaneous entries; preserve immediate keyboard access. The footer uses the centred visual notice © 2026 Rhythm, fixed to the first publication year, without changing the existing repository licence or making new legal ownership claims.
+
+
+### Home Screen identity (founder decision, 2026-12-29)
+
+The curved forward arrow itself is the mark. The rounded outline is an optional presentation treatment for the existing in-product lockup, not part of the arrow. Use a borderless, enlarged Muted Gold (#B09B79) arrow on Deep Ink (#101727) for installation artwork; Deep Ink matches Rhythm's dark landing canvas and distinguishes the application icon from the original STC-inspired Midnight Navy (#1C2751). Preserve the previously approved tab favicon and website/workspace lockups; do not recolor the rest of the interface under this decision. The manifest theme is also Deep Ink, with Warm Ivory splash background retained. The platform may apply its own icon mask, dark/tinted appearance or caching; source colors are not a guarantee of OS-rendered pixels.

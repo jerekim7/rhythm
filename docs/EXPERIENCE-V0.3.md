@@ -2,15 +2,15 @@
 
 **Version:** 1.0  
 **Decision date:** 2026-12-24  
-**Status:** Founder-approved product decisions; specification ready for engineering review. Not yet implemented, tested, or deployed.  
+**Status:** Founder-approved product decisions. Increment A accepted on preview (founder-reported); Increment B accepted on preview (founder-reported); Increment C accepted on iPhone by founder; final borderless icon retest and Android validation pending. Increment D release validation started. Production promotion remains pending.  
 **Release:** v0.3 Discovery & Access (personal alpha)  
 **Scope:** Public introduction, workspace access, branded Home Screen installation, and the necessary routing/authentication/metadata changes.
 
 ## 1. Context and objective
 
-Rhythm is a personal workspace for finding a sustainable rhythm across one's commitments. The v0.2 workspace is already deployed; the founder reports the full experience retest passed after refinements. Independent security, accessibility and comprehensive regression release gates remain open. The owner purchased workinrhythm.online and reported completing the domain/auth configuration process; the custom-domain end-to-end smoke test remains to be recorded. Do not infer public registration approval from domain ownership.
+Rhythm is a personal workspace for finding a sustainable rhythm across one's commitments. The v0.2 workspace is already deployed; the founder reports the full experience retest passed after refinements. Independent security, accessibility and comprehensive regression release gates remain open. The owner purchased workinrhythm.online and reported completing the domain/auth configuration process; the founder subsequently confirmed the custom-domain and authentication tests passed on laptop and phone (2026-12-24; owner-reported, not an independent audit). Do not infer public registration approval from domain ownership.
 
-Build on the approved brand identity ([BRAND.md](https://github.com/jerekim7/rhythm/blob/docs/brand-identity/docs/BRAND.md), currently in [PR #2](https://github.com/jerekim7/rhythm/pull/2); link to the main-branch document once merged), [DESIGN.md](DESIGN.md), [EXPERIENCE-V0.2.md](EXPERIENCE-V0.2.md), and the [PRD](PRD.md). This specification supplements the baseline and is authoritative for v0.3 discovery and access; it does not replace the v0.2 workflow requirements. Resolve PR #2 before implementation to avoid competing brand sources.
+Build on the approved brand identity ([BRAND.md](BRAND.md), merged via [PR #2](https://github.com/jerekim7/rhythm/pull/2)), [DESIGN.md](DESIGN.md), [EXPERIENCE-V0.2.md](EXPERIENCE-V0.2.md), and the [PRD](PRD.md). This specification supplements the baseline and is authoritative for v0.3 discovery and access; it does not replace the v0.2 workflow requirements. PR #2 and the v0.3 specification PR #3 were merged before implementation.
 
 **Goal:** Help a first-time visitor understand what Rhythm is, whether it is relevant, why it exists, how the board works, and how to access it. Help a returning user reach their workspace through a browser or phone Home Screen with minimal friction.
 
@@ -53,9 +53,9 @@ Use one concise page, with anchored sections only when useful. The page must wor
 | --- | --- | --- |
 | 1 | Header | Brand links to /. One primary “Open workspace” link to /app; compact theme selector. No hamburger unless actual navigation requires it; no dead links. |
 | 2 | Hero | H1 “Work in rhythm.” Positioning line: “A personal workspace for finding a sustainable rhythm across your commitments.” Brief product category/context if not otherwise apparent (“A personal Kanban board for managing tasks across your projects.”). Primary CTA clearly visible without requiring a long scroll. |
-| 3 | Product visual | One authentic, current v0.2/v0.3 workspace screenshot with synthetic data, below hero, sufficient legibility at desktop; crop/scale appropriately for mobile without making essential content unreadable. Provide descriptive alt text, reserved image dimensions and optimized encoding. A separate true mobile screenshot or light/dark variant is optional if needed and can be captured without extra user data or dependencies. No fake device frame or interactive demo. |
+| 3 | Product visual | Two authentic founder-approved captures of the testing workspace, below hero. Manual Overview/Board selection, responsive sizing, descriptive alt text, reserved image dimensions and framework image optimization. Subtle mouse-only tilt; static on touch/reduced motion. Both captures are light-mode desktop views, not theme variants. No fabricated device frame or live workspace demo. |
 | 4 | Workflow / value | Concisely explain Capture (Backlog), Prepare (Ready), Focus (In Progress), Complete (Done). Show global capacity, all-project overview and phone-to-laptop access in ordinary language. A brief synthetic example may aid understanding, but avoid redundant marketing cards. |
-| 5 | Footer | Existing wordmark/independent open-source identity, link to jerekim7/rhythm, optionally repeat workspace CTA if it aids navigation. Include privacy/terms links only when genuine published documents exist. No false social links or dummy content. |
+| 5 | Footer | Existing wordmark, brand tagline and founder-approved LinkedIn profile icon; no GitHub or open-source marketing link. Include privacy/terms links only when genuine published documents exist. No false social links or dummy content. |
 
 Copy tone: calm, direct, practical, human. Use no fabricated testimonials, productivity guarantees, comparative claims, vanity metrics, corporate buzzwords, guilt, countdowns, fake pricing, or repetitive taglines. Keep descriptions concise. Draft support copy in the table is editable in preview; hero and CTA decisions are locked unless the founder requests a change.
 
@@ -126,7 +126,7 @@ Record environment, browser/device, date, pass/fail/not tested, evidence or defe
 | --- | --- |
 | A01 Anonymous landing | Root loads, clear hero and CTA, no authentication or task data leakage. |
 | A02 Screenshot | Real, sanitized, responsive, visually faithful to current board; no private account details or metadata. |
-| A03 Header/footer | Brand/CTA/theme/GitHub links usable; no dead privacy/terms links. |
+| A03 Header/footer | Brand/CTA/theme/section navigation and founder LinkedIn link usable; no dead privacy/terms links. |
 | A04 Desktop/mobile | No overflow at target widths; text remains readable, CTA easy to tap, zoom preserved. |
 | A05 Theme | Light/dark/system and manual persistence across routes; no inconsistency or account leakage. |
 | A06 Anonymous /app | Existing sign-in card; no board flash; Google cancellation/error handled. |
@@ -153,3 +153,121 @@ A failed authentication, data isolation, data loss or core workspace regression 
 - Supabase Google OAuth: https://supabase.com/docs/guides/auth/social-sign-in/auth-google
 - Google Search noindex: https://developers.google.com/search/docs/crawling-indexing/block-indexing
 - Google Search redirects: https://developers.google.com/search/docs/crawling-indexing/301-redirects
+
+## 11. Increment A engineering record (2026-12-24)
+
+- / is a minimal interim public entry with approved hero and CTA; full landing, shared theme control and screenshot are Increment B. /app reuses the v0.2 workspace and sign-in card; route metadata separates public/private indexing, non-production builds default to noindex, hosted Vercel builds fail closed when Supabase configuration is absent. No schema or auth provider changes.
+- Existing implicit SDK flow retained. The root legacy callback bridge forwards only known complete implicit fragment fields to fixed same-origin /app; incomplete, query-token, unsupported-code, or error callback becomes generic failure, not a token-bearing request. /app lets SDK consume the callback before cleaning the address and reports generic sign-in errors; no raw provider errors. Referrer-Policy no-referrer. User must verify real OAuth return and session continuity in Preview before proceeding. Production allowlist changes not performed.
+- Local test suite 20/20; typecheck, build pass; lint 0 errors with existing PostCSS anonymous-export warning. These checks do not establish authenticated preview success. The custom-domain migration pass was reported against v0.2 before v0.3 routing changes.
+
+
+## 12. Increment A — founder preview acceptance (2026-12-24)
+
+Environment: Vercel Preview, deployment for commit `b58c3a13c5a871c380686288287aff1e95f939a0`; dedicated testing account, laptop and mobile. Founder-reported functional results (not an independent security audit):
+
+| Check | Result |
+| --- | --- |
+| Public landing opens | PASS |
+| Open workspace navigates to /app | PASS |
+| Existing sign-in card appears | PASS |
+| Google sign-in succeeds with testing account | PASS |
+| Auth returns to /app on same preview origin | PASS |
+| Existing test projects and tasks appear | PASS |
+| Refresh preserves session | PASS |
+| Sign out returns to sign-in card | PASS |
+| Mobile authentication and workspace access | PASS |
+
+Increment A accepted (9/9). No database, OAuth-provider or production settings changes were needed for these reported preview checks. A new exact preview deployment must still be checked when testing further increments; the existing scoped preview redirect pattern was sufficient for this result. Two-account isolation, OAuth failure/cancellation and standalone Home Screen remain separate release checks.
+
+## 13. Increment B — landing structure (2026-12-24)
+
+- Replaces the interim card with a concise public page: branded header, approved hero and CTA, workflow stages, capacity/project/cross-device explanation, and independent open-source footer. Existing workspace and OAuth route preserved.
+- System appearance default, explicit light/dark/system public preference stored only in same-origin browser storage, applied before paint and shared with unauthenticated workspace entry. Existing authenticated account appearance remains authoritative; no account metadata used on the public page. Real-device hydration and theme transitions still require testing.
+- Production-only canonical root sitemap, route-level index controls preserved. Preview intentionally noindex; robots permits crawl to see those directives. No fabricated image metadata.
+- Actual workspace screenshot is **pending founder capture and privacy review**; the product-visual component renders nothing until supplied. No image placeholder, mockup, personal data or invented screenshot. Once received, inspect visual content and metadata, optimize, add descriptive alt text and dimensions, then verify on desktop/mobile.
+- Local checks: 23/23 tests, typecheck and build pass; lint 0 errors, one pre-existing PostCSS anonymous-export warning. Full responsive, keyboard, contrast, zoom, cross-route theme and snapshot acceptance on preview remain pending. No new dependencies, database schema changes or production merge.
+
+
+## 14. Increment B — founder visual refinement (2026-12-24)
+
+Founder reviewed the desktop landing and requested more visual balance and responsiveness to interaction, while retaining logo placement, base palette and workflow text. The preview refinement:
+- Rebalances hero/subtext sizing and establishes centered workflow hierarchy with a subtle palette-derived wash, surface-toned CTA with border/shadow, responsive hover/press/focus feedback and no copying of other project code/assets.
+- Replaces the dropdown with one accessible icon control cycling System → Light → Dark → System. Visible icon, tooltip and accessible name communicate the current and next mode; existing persistence and system default are retained.
+- Removes filled icon containers; stage label pills and core explanations remain. Each stage is a select button with pressed state, focus treatment and a concise explanatory example of the same task moving through real Kanban stages. It is not a simulated workspace or connected to private data. Mobile uses two columns; reduced-motion mode suppresses movement.
+- Proposed screenshot board (subject to founder review): Portfolio website (blue), Learning & development (gold), Personal admin (sage). Eight synthetic tasks: Backlog — Explore portfolio design ideas, Find a new course to take; Ready — Draft About page copy, Plan next week's commitments; In Progress — Build portfolio homepage, Complete course module 2; Done — Outline website structure, Organize monthly budget. Two active of three capacity, six open, two recently completed. No fictional success claims or actual personal task data.
+- Greeting is currently derived from Google identity metadata (given_name, full_name, name; first token, rejects email-like names); return greeting uses locally stored account/device visit state. Proposal only: optional editable display name in Preferences with reset to provider default, no change to login identity. Not implemented or added to this release scope without separate approval. No real names or email/address/token identifiers in a public screenshot without explicit consent; crop personal greeting if needed and review assets before publishing.
+
+Local quality checks: 24/24 tests, typecheck, lint zero errors (one existing PostCSS warning), production build pass. Vercel preview and founder visual/accessibility review pending. Screenshot remains pending authentic capture, validation and integration. No workspace, database, OAuth or production changes.
+
+
+## 15. Increment B — scroll rhythm, navigation and content (2026-12-28)
+
+Founder approved the revised hero/CTA and requested a more dynamic, spacious landing, referencing STC Hub's scroll reveals and sticky navigation. The live public STC Hub was reviewed for inspiration only; no source, assets or organizational branding were copied.
+- Header and footer wordmark positions preserved. Sticky translucent header, section links and compact responsive mobile navigation; anchor offsets avoid sticky-header overlap. No redundant back-to-top control or global custom cursor. System/light/dark behavior unchanged.
+- Native IntersectionObserver progressively reveals off-screen sections once; content defaults visible without JS and when reduced motion is requested. Focused controls remain visible. Workflow selection feedback now has stage-specific accents and a short example transition.
+- Features are now a separate section, with additional vertical rhythm, three brand-consistent cards and restrained hover feedback. Six native details/summary FAQ items cover audience, restricted testing access, unannounced pricing, device sync/connection, WIP flexibility and private workspace intent. No public registration, pricing, or offline promise.
+- Founder provided two actual light-mode views (workspace overview and board). A standalone screenshot selector and cursor-responsive perspective component is prepared, with descriptive labels, no autoplay and static touch/reduced-motion fallback. Screenshots contain identifying and project/task information; explicit approval to publish or sanitized replacement is pending. No personal screenshots stored in Git; the preview section and link remain absent until approved assets are present. The two views are not light/dark variants.
+- Remove the public landing GitHub link and open-source marketing description; use the brand tagline in the footer. Founder is reconsidering open-source status. Repository visibility, existing MIT licence, history, README and production are not changed by this preview. LinkedIn link awaits the exact founder-supplied URL.
+- Local checks: 26/26 automated tests, typecheck, lint zero errors (existing PostCSS warning), build pass. Actual mobile/keyboard, reduced-motion and screenshot interaction acceptance pending; no authenticated workspace or database changes.
+
+
+## 16. Increment B — approved product screenshots and founder profile (2026-12-28)
+
+- Founder explicitly approved publishing both supplied captures unchanged, including the visible first-name greeting and sample project/task details from the dedicated testing account. These specific screenshots are approved public marketing assets, not reusable personal-data fixtures. No access to the founder's live workspace, no account identifiers, email addresses, tokens, or browser chrome. PNG chunk inspection found only image/color/resolution chunks; originals preserved byte-for-byte.
+- `public/workspace/overview.png` (1918×825) shows master-board stats, global capacity, navigation and filters; `public/workspace/board.png` (1918×828) shows the four stages, six sample cards and their project, priority and date information. Both were captured in light mode. Manual Overview/Board selection, responsive Next Image rendering, subtle desktop pointer tilt and reduced-motion/touch fallback. No autoplay, fabricated imagery, or live access to task data.
+- Footer now links to the exact founder-supplied LinkedIn profile, with an accessible icon and new-tab disclosure. GitHub/open-source marketing links remain removed. No change to repository visibility or existing license, workspace, auth, Supabase, or production.
+- Automated checks and founder visual acceptance are distinct. Preview review remains required for keyboard/mobile navigation, image legibility, tilt, reduced motion, sticky header, scroll reveal, FAQs and theme behavior before Increment C.
+
+Local validation: 28/28 automated tests, typecheck and production build passed; lint reported zero errors and the existing PostCSS warning. Actual preview acceptance is pending.
+
+
+## 17. Increment B.1 — landing typography and mark polish
+
+- Founder reported all nine Increment B acceptance items passed on laptop and iPhone. This is founder-reported acceptance, not an independent comprehensive accessibility or security audit.
+- Founder then approved a narrow B.1 preview revision: Manrope navigation links (medium/semibold), a fixed inline vector rendition of the existing curved forward arrow centred within the existing rounded-square lockup, and slightly more compact mobile hero text, line heights, spacing and balanced wrapping. Header/footer positioning, centre alignment, headline, copy, CTA, colour tokens, screenshot selector/tilt, sticky navigation, FAQ, and section order remain unchanged. The arrow is redrawn for consistent browser rendering; review its fidelity in preview before reusing the mark in workspace or Home Screen assets.
+- Retest the visual hierarchy on phone, consistent icon alignment in both themes and on desktop, desktop/menu link typography, and the nine accepted B behaviours. No new dependencies, authentication changes, personal data, or production promotion.
+- Owner-approved sequencing: B.1 preview and explicit acceptance → C (installation/identity) → D (release validation, then promotion upon approval). B.2 editorial art direction is deferred until after this landing release. The owner prefers real, photographer-created imagery rather than generated lifestyle photos; document provenance and permission before incorporating any photo. See BRAND.md for photography direction. No imagery changes in B.1.
+
+Local validation: 30/30 tests passed; typecheck and production build passed; lint zero errors and the existing PostCSS warning. Owner real-device B.1 acceptance pending.
+
+
+## 18. Increment B.1 — focused hero and control follow-up
+
+- Founder reported B.1 acceptance at 4/5: mark alignment, navigation typography, light/dark consistency and prior B interactions passed; mobile hero hierarchy remains open. Desktop hero copy and layout are accepted.
+- Retain centred hero across widths. At 560px and below, use shorter visible equivalents for the two supporting lines (the desktop positioning and description stay unchanged). Avoid hard line breaks and overflow; aim for two lines per paragraph at normal phone widths, allowing reflow for narrow screens or enlarged text. Verify actual iPhone wrapping and balance before acceptance.
+- Animate only the word rhythm. through theme-aware gold, slate-blue and sage accents, once over 4.8 seconds, settling on gold. No arbitrary hue rotation, layout changes, flashing or continuous animation; reduced-motion users see static gold.
+- Retain monitor, sun and moon icons, cycle order and existing theme persistence. Layer the icons for a short scale/rotation/crossfade transition (morph-like, not SVG path interpolation). Theme and mobile-menu controls are transparent, including persistent touch focus, with 44px targets and visible keyboard focus. Dropdown content keeps its surface. Inter remains the control/body family, Manrope the display/navigation family.
+- Local tests 32/32, typecheck and build passed; lint zero errors, existing PostCSS warning. Real-device review pending; no new dependency, workspace/auth/database change, photo assets or production merge. Increment C remains gated by B.1 acceptance.
+
+
+## 19. Increment B.1 — founder acceptance and final landing polish (2026-12-29)
+
+- Founder reports all five final B.1 tests PASS (mobile hero typography, hero colour animation, theme icon transition, transparent theme/menu controls, previously accepted interactions). Accepted on the previous preview; this new refinement requires a short visual recheck, not a repeat of the entire B suite.
+- Founder requested a longer hero colour cycle. Increase from 4.8s to 9s, one cycle per page load, no moving text, continuous loop or flash; settles on gold, honours reduced motion.
+- Section headings and individual workflow stage list items, feature cards and FAQ details now observe their own viewport entry. Example panel and workflow hint also reveal independently. Desktop cards use 80ms steps (max 240ms), FAQ rows stagger up to 160ms; below-the-fold items reveal on entry, not merely on entering the parent section. No changes to semantic FAQ details/summary, list or interactive state. Focus reveals immediately; CSS animation uses individual translate so card hover transform remains intact. Reduced-motion/no-JS paths remain visible.
+- Footer: centred © 2026 Rhythm (first publication year as requested), mark/tagline left, founder LinkedIn right. On small screens copyright sits on its own centred row. No change to repository licence, ownership or visibility.
+- Local 34/34 automated tests, typecheck/build passed; lint 0 errors (existing PostCSS warning). No dependency, workspace, auth, DB or production changes. Final visual review on preview before moving to C. B.2 photography remains deferred.
+
+
+## 20. Increment C — app identity and Home Screen access (2026-12-29)
+
+- Founder reports satisfaction with the final landing page and approves proceeding from B to C. Keep A/B/C together on the existing preview branch; D validates the complete release before promotion to main. The founder's merge authorization is recorded, but the preview-first release gates remain in effect.
+- The linked manifest declares Rhythm, stable ID /app, start_url /app, root scope, standalone, navy theme and ivory launch background. Relative paths keep installations on their initiating origin. The master SVG uses the accepted curved forward arrow; regular icons retain its outline, and the separate full-bleed maskable icon keeps the arrow inside the safe region. Browser favicon, 180px Apple icon, 192px and 512px regular PNGs and 512px maskable PNG are delivered.
+- Workspace preferences contain a collapsed, keyboard-accessible Home Screen guide for Safari on iPhone and Chrome on Android. No automatic prompts, new dependencies, service workers, offline caching, notifications, or changes to OAuth/RLS/database. A browser shortcut may open in a normal tab; a standalone install may require a fresh sign-in.
+- Local validation: 38/38 tests, typecheck, production build, lint zero errors (existing PostCSS warning). Built root and /app HTML both link the manifest, favicon and Apple icon; generated asset dimensions checked. Real iPhone and Android install, launch, sign-in, relaunch and sync remain pending. No production change or public registration.
+
+
+## 21. Increment C acceptance and icon refinement / D preflight (2026-12-29)
+
+- Founder reports all nine iPhone acceptance checks passed, including Home Screen install, standalone authentication, relaunch, workspace sync and favicon; screenshots confirm the original icon displayed with an inset border. Founder requested the app icon omit the border, since the curved arrow itself is the brand mark. The supplied phone screenshots are review evidence only, not repository assets.
+- Installation icons now use one borderless navy/gold master (public/icons/rhythm-maskable.svg); mark scale increased from 14 to 16.5, approximately 18%, preserving the existing path and centre. Regular and maskable 512px entries intentionally use matching artwork; the mark fits in the maskable safe circle (rendered maximum radius 176.74px versus 204.8px). The Apple icon and 192px regular icon are regenerated. Existing browser favicon, SVG tab icon, landing and workspace lockups remain unchanged. Reinstall on iPhone if cached artwork persists; confirm revised icon. Android remains untested on real hardware.
+- D local preflight: 39/39 automated tests, typecheck and production build passed; lint zero errors, one existing PostCSS warning. HTTP smoke against locally served build: root, /app, manifest, Apple icon, SVG and ICO favicon, all three manifest PNG files, robots.txt and sitemap.xml returned 200; both HTML routes link manifest and Apple icon, noindex applies to both in local non-production build, root canonical points to the custom domain, no-referrer header present, and sitemap excludes /app. Source review confirms explicit per-owner policies on four tables, anon grants revoked, same-owner project validation and WIP trigger, same-origin OAuth callback and error routing, no production demo fallback and account state clearing. This is a source review, not live database isolation verification or an independent security audit.
+- Attempted local Chromium interactive/axe audit could not start because the browser executable is unavailable in the environment. No browser automation or axe pass claimed. Existing founder-reported A/B/C and v0.2 test evidence remains recorded; final preview regression, cross-account isolation on live test accounts, real Android installation (or explicit scoped limitation), keyboard/accessibility review, and production smoke/rollback gates remain open.
+- No OAuth settings, database migration, production deployment, new dependencies or public registration changes. Keep preview branch until D release criteria are satisfied. Retain prior production deployment for rollback; after approval merge, verify canonical root, www redirect, /app login and test-account tasks on production, then revert to prior deployment if core access fails. Editorial B.2 remains deferred.
+
+
+## 22. Final icon palette and restricted personal-alpha promotion (2026-12-29)
+
+- Founder confirmed borderless icon appearance and requests Deep Ink background matching dark landing canvas, existing Muted Gold arrow, then merge to main. Prior icon files both used Midnight Navy (#1C2751); the apparent black iPhone rendering may be OS Home Screen appearance, not a source palette change. New Apple/Android artwork is Deep Ink (#101727) and Muted Gold (#B09B79), same geometry, full-bleed background, safe area preserved. Existing tab favicon and web lockups unchanged. Manifest theme Deep Ink; launch background stays Warm Ivory.
+- Local pixel checks for all four PNGs confirm the source RGB background 16/23/39 and actual Muted Gold pixels 176/155/121, with safe bounds. 39/39 automated tests, typecheck, production build pass, lint zero errors and one existing PostCSS warning. No authentication, task logic, data, schema, credentials, or dependencies changed in this refinement.
+- Founder explicitly authorizes merge to main after the final colour correction. Scope is current restricted personal alpha, with prior founder-reported A/B/C and v0.2 acceptance and prior live anonymous preview root/screenshot toggle/theme/FAQ/workspace navigation and www redirect checked. Do not interpret merge as passing every D gate: live cross-account/RLS isolation, comprehensive accessibility, real Android installation, final real-device icon appearance and production authenticated /app smoke remain open. Public OAuth audience and other wider-launch gates remain unchanged. Before and after promotion retain previous production deployment for rollback; if login or core access fails, revert. Owner to verify approved production /app redirect and test-account sign-in and task persistence on canonical domain after deployment. No public registration or new auth settings authorized.

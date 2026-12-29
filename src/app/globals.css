@@ -112,3 +112,31 @@ html.dark{--guide-divider:color-mix(in srgb,var(--muted) 24%,transparent)}
  .guide-stages>div:nth-child(even)::before{left:-10px}
  .guide-stages>div:nth-child(n+3)::after{content:"";position:absolute;top:-9px;left:0;width:80%;height:1px;background:var(--guide-divider)}
 }
+
+/* v0.3 public page controls and authentic product visual. Scoped to landing. */
+.landing-sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.landing-theme{display:inline-flex;align-items:center;min-width:0}
+.landing-theme-toggle{display:inline-grid;place-items:center;width:44px;height:44px;border:0;border-radius:10px;color:var(--text);background:transparent;transition:color .18s}
+.landing-theme-toggle:hover,.landing-theme-toggle:active,.landing-theme-toggle:focus{background:transparent}
+.landing-theme-toggle:hover{color:var(--gold)}
+.landing-theme-icons{display:grid;place-items:center;width:20px;height:20px}
+.landing-theme-icons svg{grid-area:1/1;opacity:0;transform:rotate(-40deg) scale(.65);transition:opacity .24s ease,transform .32s cubic-bezier(.2,.7,.2,1)}
+.landing-theme-icons svg[data-active="true"]{opacity:1;transform:rotate(0) scale(1)}
+.landing-theme-toggle:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.landing-theme-toggle{transition:none}}
+.landing-product{margin:0 0 clamp(36px,6vw,72px);border:1px solid var(--border);border-radius:17px;overflow:hidden;background:var(--surface);box-shadow:var(--shadow)}
+.landing-shot img{display:block;width:100%;height:auto}
+.landing-shot-dark{display:none}html.dark .landing-shot-dark{display:block}html.dark .landing-shot-light{display:none}
+@media(max-width:560px){.landing-product{border-radius:10px}}
+
+/* Settings-only installation guidance; native disclosure keeps keyboard and touch access. */
+.install-help{margin-top:18px;border:1px solid var(--border);border-radius:11px;overflow:hidden}
+.install-help summary{display:flex;align-items:center;gap:10px;min-height:48px;padding:11px 12px;cursor:pointer;font-weight:700;list-style:none}
+.install-help summary::-webkit-details-marker{display:none}
+.install-help summary:focus-visible{outline:2px solid var(--gold);outline-offset:-3px}
+.install-help summary span{flex:1}
+.install-help[open] .install-chevron{transform:rotate(180deg)}
+.install-help-body{border-top:1px solid var(--border);padding:0 14px 12px;font-size:14px;line-height:1.6}
+.install-help-body h3{font-size:14px;margin:14px 0 3px;font-weight:700}
+.install-help-body ol{list-style:decimal;padding-inline-start:22px;margin:4px 0 10px}
+.install-help-body p{margin:10px 0}

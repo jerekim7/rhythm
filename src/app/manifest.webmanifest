@@ -1,0 +1,16 @@
+{
+  "id": "/app",
+  "name": "Rhythm",
+  "short_name": "Rhythm",
+  "description": "A personal workspace for finding a sustainable rhythm across your commitments.",
+  "start_url": "/app",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#101727",
+  "background_color": "#F5F3EE",
+  "icons": [
+    { "src": "/icons/rhythm-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/rhythm-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/rhythm-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

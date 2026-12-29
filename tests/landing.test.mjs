@@ -1,0 +1,155 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {normalizeAppearance,isDarkAppearance,nextAppearance} from '../src/lib/appearance.ts';
+test('public theme accepts explicit choices and otherwise follows system',()=>{
+  assert.equal(normalizeAppearance('invalid'),'system');
+  assert.equal(normalizeAppearance(null),'system');
+  assert.equal(normalizeAppearance('light'),'light');
+  assert.equal(normalizeAppearance('dark'),'dark');
+  assert.equal(isDarkAppearance('system',true),true);
+  assert.equal(isDarkAppearance('system',false),false);
+  assert.equal(isDarkAppearance('light',true),false);
+  assert.equal(isDarkAppearance('dark',false),true);
+});
+test('landing includes the approved CTA, hero, workflow and canonical domain',()=>{
+  const page=readFileSync(new URL('../src/app/page.tsx',import.meta.url),'utf8');
+  assert.match(page,/Work in <span>rhythm\.<\/span>/);
+  assert.match(page,/Open workspace/);
+  const workflow=readFileSync(new URL('../src/components/landing-workflow.tsx',import.meta.url),'utf8');
+  for(const stage of ['Backlog','Ready','In Progress','Done'])assert.ok(workflow.includes(stage));
+  assert.match(page,/<LandingWorkflow\/>/);
+  assert.match(workflow,/aria-pressed/);
+  assert.match(workflow,/aria-live="polite"/);
+  assert.match(page,/canonical:"\/"/);
+  assert.doesNotMatch(page,/lib\/supabase|components\/workspace|loadCloud/);
+});
+test('sitemap contains only the production landing page and routes retain noindex',()=>{
+  const sitemap=readFileSync(new URL('../src/app/sitemap.ts',import.meta.url),'utf8');
+  assert.match(sitemap,/VERCEL_ENV==="production"/);
+  assert.match(sitemap,/https:\/\/workinrhythm\.online\//);
+  assert.doesNotMatch(sitemap,/\.online\/app/);
+});
+
+test('icon theme control cycles through each mode and back to system',()=>{
+  assert.equal(nextAppearance('system'),'light');
+  assert.equal(nextAppearance('light'),'dark');
+  assert.equal(nextAppearance('dark'),'system');
+  const theme=readFileSync(new URL('../src/components/landing-theme.tsx',import.meta.url),'utf8');
+  assert.match(theme,/aria-label/);
+  assert.match(theme,/savePublicAppearance\(next\)/);
+  assert.doesNotMatch(theme,/<select/);
+});
+
+test('landing navigation is in-page and footer no longer advertises open source',()=>{
+  const page=readFileSync(new URL('../src/app/page.tsx',import.meta.url),'utf8');
+  const nav=readFileSync(new URL('../src/components/landing-nav.tsx',import.meta.url),'utf8');
+  for(const id of ['how-it-works','features','faq']){
+    assert.ok(page.includes(`id="${id}"`));
+    assert.ok(nav.includes(`#${id}`));
+  }
+  assert.doesNotMatch(page,/github\.com|open-source project/);
+  assert.match(page,/<LandingReveal as="details"/);
+});
+test('reveal motion is optional and product images are manually selectable',()=>{
+  const reveal=readFileSync(new URL('../src/components/landing-reveal.tsx',import.meta.url),'utf8');
+  const visual=readFileSync(new URL('../src/components/product-visual.tsx',import.meta.url),'utf8');
+  assert.match(reveal,/IntersectionObserver/);
+  assert.match(reveal,/prefers-reduced-motion/);
+  assert.match(visual,/aria-pressed/);
+  assert.match(visual,/onPointerLeave/);
+  assert.match(visual,/prefers-reduced-motion/);
+});
+
+test('approved workspace screenshots exist with their original dimensions and manual view labels',async()=>{
+  const {screenshots}=await import('../src/lib/product-screenshots.ts');
+  assert.deepEqual(screenshots.map(shot=>shot.label),['Overview','Board']);
+  for(const shot of screenshots){
+    const image=readFileSync(new URL('../public'+shot.src,import.meta.url));
+    assert.equal(image.toString('hex',0,8),'89504e470d0a1a0a');
+    assert.equal(image.readUInt32BE(16),shot.width);
+    assert.equal(image.readUInt32BE(20),shot.height);
+    assert.ok(shot.alt.length>20);
+    assert.ok(shot.description.length>20);
+  }
+});
+
+test('footer links to the approved founder LinkedIn profile',()=>{
+  const page=readFileSync(new URL('../src/app/page.tsx',import.meta.url),'utf8');
+  assert.match(page,/href="https:\/\/www\.linkedin\.com\/in\/jeremy-kimingiri-5b8649290\/"/);
+  assert.match(page,/rel="noopener noreferrer"/);
+  assert.match(page,/aria-label="Connect with Jeremy Kimingiri on LinkedIn/);
+  assert.doesNotMatch(page,/github\.com|open-source project/);
+});
+
+test('landing uses a centred fixed vector mark and Manrope navigation',()=>{
+  const page=readFileSync(new URL('../src/app/page.tsx',import.meta.url),'utf8');
+  const mark=readFileSync(new URL('../src/components/rhythm-mark.tsx',import.meta.url),'utf8');
+  const css=readFileSync(new URL('../src/app/landing.module.css',import.meta.url),'utf8');
+  assert.match(page,/<RhythmMark\/>/);
+  assert.doesNotMatch(page,/↝/);
+  assert.match(mark,/viewBox="0 0 24 16"/);
+  assert.match(mark,/stroke="currentColor"/);
+  assert.match(mark,/aria-hidden="true"/);
+  assert.match(css,/\.brandLink :global\(\.brand-mark\) svg\{display:block/);
+  assert.match(css,/\.nav a\{font-family:var\(--font-manrope\)/);
+});
+
+test('mobile hero preserves the approved copy, centred layout and responsive hierarchy',()=>{
+  const page=readFileSync(new URL('../src/app/page.tsx',import.meta.url),'utf8');
+  const css=readFileSync(new URL('../src/app/landing.module.css',import.meta.url),'utf8');
+  assert.match(page,/A personal workspace for finding a sustainable rhythm across your commitments\./);
+  assert.match(page,/Organize your projects and tasks with a personal Kanban board\./);
+  assert.match(css,/\.hero\{text-align:center/);
+  assert.match(css,/\.positioning\{font-size:1rem;line-height:1\.45;max-width:100%/);
+  assert.match(css,/\.intro\{font-size:\.94rem;line-height:1\.5;max-width:100%/);
+  assert.match(page,/Find a sustainable rhythm across your commitments\./);
+  assert.match(page,/Your personal Kanban board for projects and tasks\./);
+  assert.match(css,/\.mobileCopy\{display:none\}/);
+  assert.match(css,/\.desktopCopy\{display:none\}\.mobileCopy\{display:inline\}/);
+});
+
+test('hero colour motion uses a finite brand-derived cycle and respects reduced motion',()=>{
+  const css=readFileSync(new URL('../src/app/landing.module.css',import.meta.url),'utf8');
+  assert.match(css,/@media\(prefers-reduced-motion:no-preference\)\{\.hero h1 span\{animation:hero-colour 9s ease-in-out 1/);
+  assert.match(css,/@keyframes hero-colour\{0%,100%\{color:var\(--landing-accent\)\}33%\{color:var\(--landing-motion-blue\)\}66%\{color:var\(--sage\)\}/);
+  assert.doesNotMatch(css,/hue-rotate/);
+});
+test('theme and mobile menu are transparent accessible controls with animated icon states',()=>{
+  const theme=readFileSync(new URL('../src/components/landing-theme.tsx',import.meta.url),'utf8');
+  const css=readFileSync(new URL('../src/app/globals.css',import.meta.url),'utf8');
+  const landing=readFileSync(new URL('../src/app/landing.module.css',import.meta.url),'utf8');
+  for(const [icon,mode] of [['Monitor','system'],['Sun','light'],['Moon','dark']]){
+    assert.ok(theme.includes('<'+icon+' data-active={theme==="'+mode+'"}'));
+  }
+  assert.match(css,/landing-theme-toggle:focus\{background:transparent\}/);
+  assert.match(css,/landing-theme-toggle:focus-visible\{outline:/);
+  assert.match(css,/landing-theme-icons svg\[data-active="true"\]\{opacity:1;transform:rotate\(0\) scale\(1\)/);
+  assert.match(landing,/mobileNavButton\{display:inline-grid;place-items:center;order:3;width:44px;height:44px;border:0;border-radius:10px;background:transparent/);
+  assert.match(css,/prefers-reduced-motion:reduce/);
+});
+
+test('scroll reveals target the individual workflow stages, features and FAQ details without hiding parent sections',()=>{
+  const page=readFileSync(new URL('../src/app/page.tsx',import.meta.url),'utf8');
+  const workflow=readFileSync(new URL('../src/components/landing-workflow.tsx',import.meta.url),'utf8');
+  const reveal=readFileSync(new URL('../src/components/landing-reveal.tsx',import.meta.url),'utf8');
+  const css=readFileSync(new URL('../src/app/landing.module.css',import.meta.url),'utf8');
+  assert.match(workflow,/<LandingReveal as="li"/);
+  assert.match(page,/<LandingReveal><Layers3/);
+  assert.match(page,/<LandingReveal><Target/);
+  assert.match(page,/<LandingReveal><Smartphone/);
+  assert.match(page,/<LandingReveal as="details" key=\{question\}><summary>/);
+  assert.match(reveal,/observer.observe\(node\)/);
+  assert.match(reveal,/observer.disconnect\(\)/);
+  assert.match(reveal,/onFocusCapture/);
+  assert.match(css,/--reveal-delay:240ms/);
+  assert.match(css,/:focus-within\{opacity:1!important;translate:none!important;animation:none!important/);
+  assert.match(css,/\[data-landing-reveal\]\[data-reveal\]\{opacity:1;translate:none;animation:none/);
+});
+test('footer displays the requested copyright notice centred on desktop and mobile',()=>{
+  const page=readFileSync(new URL('../src/app/page.tsx',import.meta.url),'utf8');
+  const css=readFileSync(new URL('../src/app/landing.module.css',import.meta.url),'utf8');
+  assert.match(page,/<p className=\{styles.copyright\}>© 2026 Rhythm<\/p>/);
+  assert.match(css,/\.footerInner\{display:grid;grid-template-columns:minmax\(0,1fr\) auto minmax\(0,1fr\)/);
+  assert.match(css,/\.footerInner \.copyright\{grid-column:1\/-1;grid-row:2;justify-self:center/);
+});
