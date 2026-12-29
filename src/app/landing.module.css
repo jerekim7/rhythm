@@ -86,9 +86,9 @@
 .page section[id]{scroll-margin-top:100px}
 .productSection{padding:0 0 clamp(66px,8vw,104px)}
 .productControls{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin:0 0 18px}
-.productControls button{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--muted);font-size:.85rem;font-weight:650;transition:background .2s,color .2s,border-color .2s}
-.productControls button[aria-pressed="true"]{color:var(--text);border-color:var(--gold);background:color-mix(in srgb,var(--surface) 90%,var(--gold))}
-.productControls button:hover{color:var(--text);border-color:var(--gold)}
+.productControls button{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid transparent;background:transparent;color:var(--muted);font-size:.85rem;font-weight:650;transition:background .2s,color .2s,border-color .2s}
+.productControls button[aria-pressed="true"]{color:var(--text);border-color:var(--border);background:var(--surface);font-weight:750}
+.productControls button:hover{color:var(--text);background:var(--panel)}
 .productFigure{margin:0}
 .productPerspective{perspective:1400px;padding:5px 5px 14px}
 .productFrame{--tilt-x:0deg;--tilt-y:0deg;transform:rotateX(var(--tilt-x)) rotateY(var(--tilt-y));transform-style:preserve-3d;transition:transform .18s ease-out;overflow:hidden;background:var(--surface);border:1px solid var(--border);border-radius:15px;box-shadow:0 22px 46px color-mix(in srgb,var(--navy) 19%,transparent)}

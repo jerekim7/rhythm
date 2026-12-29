@@ -13,12 +13,13 @@ import {STAGES,type Appearance,type Priority,type Project,type Stage,type Task,t
 import { boardTasks, capacityText, capacitySummary, COMPLETION_OPTIONS, DEFAULT_DISPLAY, displayName, initialStage, matchesCompletion, parseDisplay, type CompletionPeriod, type HistoryPeriod, type DisplayPreferences, type BoardLayout } from "@/lib/experience";
 import { Dialog, Help, stageHelp } from "@/components/experience";
 import { InstallHelp } from "@/components/install-help";
+import { RhythmMark } from "@/components/rhythm-mark";
 
 type Modal = "new-task"|"edit-task"|"new-project"|"edit-project"|"settings"|"reopen"|null;
 const colors=["#B09B79","#819E91","#6688B6","#A18FC1","#D19A91","#A3A6B2"];
 const stageColors:Record<Stage,string>={backlog:"#A4A7B0",ready:"#B09B79",in_progress:"#6688B6",done:"#819E91"};
 const priorityColors:Record<Priority,string>={high:"#CA776B",medium:"#B09B79",low:"#819E91"};
-function Brand(){return <div className="brand"><span className="brand-mark">↝</span>rhythm<span className="brand-dot">.</span></div>}
+function Brand(){return <div className="brand"><span className="brand-mark" aria-hidden="true"><RhythmMark/></span>rhythm<span className="brand-dot" aria-hidden="true">.</span></div>}
 function genProject(name:string):Project{return{id:crypto.randomUUID(),name:name.trim(),color:colors[Math.floor(Math.random()*colors.length)],createdAt:new Date().toISOString()}}
 function todayStr(){const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-")}
 export default function WorkspacePage({allowDemo}:{allowDemo:boolean}){
