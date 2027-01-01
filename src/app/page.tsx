@@ -65,12 +65,12 @@ export default function Home(){
       </section>
       <ProductVisual/>
       <section id="how-it-works" className={styles.workflow} aria-labelledby="flow-title">
-        <LandingReveal className={styles.sectionIntro}><h2 id="flow-title">How Rhythm works</h2><p>From something on your mind to<br className={styles.workflowMobileBreak}/> something you&apos;ve finished.</p></LandingReveal>
+        <LandingReveal className={styles.sectionIntro}><h2 id="flow-title">How Rhythm works</h2><p>Four stages to help you decide<br className={styles.workflowMobileBreak}/> what to work on next.</p></LandingReveal>
         <LandingWorkflow/>
       </section>
       <section id="features" className={styles.features} aria-labelledby="features-title">
         <div className={styles.editorialLayout}>
-          <LandingReveal className={`${styles.sectionIntro} ${styles.editorialIntro}`}><h2 id="features-title">One workspace. Your pace.</h2><p>See your commitments together, then choose what needs your attention.</p></LandingReveal>
+          <LandingReveal className={`${styles.sectionIntro} ${styles.editorialIntro}`}><h2 id="features-title">How Rhythm fits into your day</h2><p>See your commitments together, then choose what needs your attention.</p></LandingReveal>
           <LandingReveal className={styles.editorialPhoto}>
             <div className={styles.editorialFrame}>
               <Image src="/editorial/workspace.webp" width={1365} height={2047} alt="A warmly lit personal desk with a curved monitor, keyboard, plants and framed artwork." sizes="(max-width: 560px) calc(100vw - 32px), (max-width: 860px) min(92vw, 540px), (max-width: 1240px) 42vw, 460px" loading="lazy" className={styles.editorialImage}/>

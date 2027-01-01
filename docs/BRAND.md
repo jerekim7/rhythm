@@ -1,6 +1,6 @@
 # Rhythm — Brand identity and philosophy
 
-**Version:** 1.1 · 29 December 2026  
+**Version:** 1.2 · 1 January 2027  
 **Status:** Founder-approved name, philosophy, existing visual identity and domain selection. The founder reports successful custom-domain and authentication testing on laptop and phone, 24 December 2026. Distinctiveness/legal clearance and wider public-launch gates remain pending.
 
 This is the source of truth for brand decisions. [DESIGN.md](DESIGN.md) governs visual implementation and [EXPERIENCE-V0.2.md](EXPERIENCE-V0.2.md) governs the current workspace experience.
@@ -62,6 +62,12 @@ Quietly confident, calm, intentional, human, practical and empowering. Warm with
 | Guidance | Tasks you've decided are ready to work on. | Undefined workflow jargon |
 
 “Work in rhythm.” is the approved philosophy phrase; “Find your flow.” is existing introductory copy, not a mandatory repeated slogan. The positioning statement is brand-level copy, not an instruction to insert it into every screen. Copy changes in the application require a normal reviewable change.
+
+### Landing-page copy: clarity before cleverness (founder-approved 1 January 2027)
+
+Write for visitors who skim section headings and may arrive without prior knowledge of Rhythm or Kanban. Each heading should communicate the section's purpose on its own; supporting copy should explain a tangible benefit, mechanism or next action. Use plain, human language rather than abstract slogans, forced contrasts or punchiness for its own sake. Editorial personality can come through natural phrasing, photography and composition without making readers decode the message. Keep the brand philosophy “Work in rhythm.” as the expressive hero rather than repeating a tagline in every section.
+
+Founder-approved examples: “How Rhythm fits into your day” introduces everyday benefits; “Four stages to help you decide what to work on next.” introduces the workflow. Test proposed copy against the question: would a first-time visitor understand it without the founder explaining it?
 
 ## 6. Visual identity
 
