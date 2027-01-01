@@ -234,7 +234,8 @@ test('editorial spacing expands the text stack without shifting the portrait or 
 test('phone-only editorial spacing, centered icons and workflow line break preserve approved desktop rules',()=>{
   const page=readFileSync(new URL('../src/app/page.tsx',import.meta.url),'utf8');
   const css=readFileSync(new URL('../src/app/landing.module.css',import.meta.url),'utf8');
-  assert.match(page,/From something on your mind to<br className=\{styles\.workflowMobileBreak\}\/> something you&apos;ve finished\./);
+  assert.match(page,/Four stages to help you decide<br className=\{styles\.workflowMobileBreak\}\/> what to work on next\./);
+  assert.match(page,/<h2 id="features-title">How Rhythm fits into your day<\/h2>/);
   assert.match(css,/\.workflowMobileBreak\{display:none\}/);
   assert.match(css,/@media\(max-width:560px\)\{\s*\.workflowMobileBreak\{display:inline\}\s*\.features\{padding-bottom:28px\}\s*\.editorialLayout\{row-gap:50px\}\s*\.editorialLayout \.capabilities\{margin-top:0\}\s*\.editorialLayout \.capabilities svg\{width:24px;height:24px;align-self:center;justify-self:center;margin:0\}/);
   assert.match(css,/\.editorialLayout \.capabilities svg\{grid-row:1\/3;margin:2px 0 0\}/);
